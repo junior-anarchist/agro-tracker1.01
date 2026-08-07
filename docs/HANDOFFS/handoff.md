@@ -1,4 +1,4 @@
-# Handoff — Session 8: Forum Screen
+# Handoff — Session 9: Knowledge Base + Analytics Screens
 
 **Date:** 2026-08-07
 **Status:** Complete
@@ -27,6 +27,8 @@ All modules implemented:
 | Market Prices | `/dashboard/market-prices` | ✅ |
 | Farm Tracker | `/dashboard/farm-tracker` | ✅ |
 | Forum | `/dashboard/forum` | ✅ |
+| Knowledge Base | `/dashboard/knowledge-base` | ✅ |
+| Analytics | `/dashboard/analytics` | ✅ |
 
 #### Components Built
 | Component | Status |
@@ -44,6 +46,13 @@ All modules implemented:
 | YieldPrediction | ✅ |
 | ForumPost, HubActivity | ✅ |
 | TopExperts | ✅ |
+| CategoryCard, FeaturedArticle | ✅ |
+| ArticleCard | ✅ |
+| MarketMetrics | ✅ |
+| PriceTrendsChart | ✅ |
+| AIProjections | ✅ |
+| RegionalHeatmap | ✅ |
+| YieldTable | ✅ |
 
 ---
 
@@ -54,26 +63,34 @@ All modules implemented:
 ```
 apps/web/src/
 ├── components/
-│   ├── forum-post.tsx
-│   ├── hub-activity.tsx
-│   └── top-experts.tsx
+│   ├── category-card.tsx
+│   ├── featured-article.tsx
+│   ├── article-card.tsx
+│   └── analytics/
+│       ├── market-metrics.tsx
+│       ├── price-trends-chart.tsx
+│       ├── ai-projections.tsx
+│       ├── regional-heatmap.tsx
+│       └── yield-table.tsx
 └── app/(dashboard)/
-    └── forum/page.tsx
+    ├── knowledge-base/page.tsx
+    └── analytics/page.tsx
 ```
 
 ## Known Issues
 - M-Pesa credentials needed before Phase 9
 - Environment variables not yet configured
 - API integration pending for all screens
+- pnpm install has symlink issues on Windows
 
 ## Open Decisions
-- Additional screens: Knowledge Base, Analytics, Expert Correspondence
+- Expert Correspondence screen remains
 
 ---
 
 ## Next Session Recommended Actions
 
-1. **Install dependencies** — `pnpm install` in root
+1. **Install dependencies** — `pnpm install` in root (may need `--ignore-scripts` on Windows)
 2. **Configure environment** — Create `.env` files
 3. **Start Docker** — `docker compose -f docker/docker-compose.yml up -d`
 4. **Generate Prisma client** — `cd apps/api && npx prisma generate`
@@ -82,4 +99,4 @@ apps/web/src/
 ---
 
 ## Next Objective
-**Session 9:** Knowledge Base + Analytics screens
+**Session 10:** Expert Correspondence screen (final screen)
