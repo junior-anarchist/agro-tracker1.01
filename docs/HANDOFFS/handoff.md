@@ -1,4 +1,4 @@
-# Handoff — Session 7: Farm Tracker Screen
+# Handoff — Session 8: Forum Screen
 
 **Date:** 2026-08-07
 **Status:** Complete
@@ -26,6 +26,7 @@ All modules implemented:
 | Dashboard | `/dashboard` | ✅ |
 | Market Prices | `/dashboard/market-prices` | ✅ |
 | Farm Tracker | `/dashboard/farm-tracker` | ✅ |
+| Forum | `/dashboard/forum` | ✅ |
 
 #### Components Built
 | Component | Status |
@@ -41,6 +42,8 @@ All modules implemented:
 | FarmStatCard, PlotItem | ✅ |
 | WeatherWidget, TaskList | ✅ |
 | YieldPrediction | ✅ |
+| ForumPost, HubActivity | ✅ |
+| TopExperts | ✅ |
 
 ---
 
@@ -51,13 +54,11 @@ All modules implemented:
 ```
 apps/web/src/
 ├── components/
-│   ├── farm-stat-card.tsx
-│   ├── plot-item.tsx
-│   ├── weather-widget.tsx
-│   ├── task-list.tsx
-│   └── yield-prediction.tsx
+│   ├── forum-post.tsx
+│   ├── hub-activity.tsx
+│   └── top-experts.tsx
 └── app/(dashboard)/
-    └── farm-tracker/page.tsx
+    └── forum/page.tsx
 ```
 
 ## Known Issues
@@ -66,7 +67,7 @@ apps/web/src/
 - API integration pending for all screens
 
 ## Open Decisions
-- Additional screens: Forum, Knowledge Base, Analytics, Expert Correspondence
+- Additional screens: Knowledge Base, Analytics, Expert Correspondence
 
 ---
 
@@ -81,4 +82,4 @@ apps/web/src/
 ---
 
 ## Next Objective
-**Session 8:** Forum screen — community Q&A with questions, answers, comments, and voting
+**Session 9:** Knowledge Base + Analytics screens
