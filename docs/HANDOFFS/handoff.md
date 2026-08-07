@@ -1,4 +1,4 @@
-# Handoff — Session 6: Market Prices Screen
+# Handoff — Session 7: Farm Tracker Screen
 
 **Date:** 2026-08-07
 **Status:** Complete
@@ -25,6 +25,7 @@ All modules implemented:
 | Forgot Password | `/forgot-password` | ✅ |
 | Dashboard | `/dashboard` | ✅ |
 | Market Prices | `/dashboard/market-prices` | ✅ |
+| Farm Tracker | `/dashboard/farm-tracker` | ✅ |
 
 #### Components Built
 | Component | Status |
@@ -37,6 +38,9 @@ All modules implemented:
 | RegionalActivity, MarketSentiment | ✅ |
 | ExpertInsight, ForecastGauge | ✅ |
 | MarketTable | ✅ |
+| FarmStatCard, PlotItem | ✅ |
+| WeatherWidget, TaskList | ✅ |
+| YieldPrediction | ✅ |
 
 ---
 
@@ -47,12 +51,13 @@ All modules implemented:
 ```
 apps/web/src/
 ├── components/
-│   ├── trend-chart.tsx
-│   ├── expert-insight.tsx
-│   ├── forecast-gauge.tsx
-│   └── market-table.tsx
+│   ├── farm-stat-card.tsx
+│   ├── plot-item.tsx
+│   ├── weather-widget.tsx
+│   ├── task-list.tsx
+│   └── yield-prediction.tsx
 └── app/(dashboard)/
-    └── market-prices/page.tsx
+    └── farm-tracker/page.tsx
 ```
 
 ## Known Issues
@@ -61,7 +66,7 @@ apps/web/src/
 - API integration pending for all screens
 
 ## Open Decisions
-- Additional screens: Farm Tracker, Forum, Knowledge Base, Analytics, Expert Correspondence
+- Additional screens: Forum, Knowledge Base, Analytics, Expert Correspondence
 
 ---
 
@@ -76,4 +81,4 @@ apps/web/src/
 ---
 
 ## Next Objective
-**Session 7:** Farm Tracker screen — farm management with fields, crops, harvests, expenses, sales
+**Session 8:** Forum screen — community Q&A with questions, answers, comments, and voting
