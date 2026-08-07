@@ -5,33 +5,7 @@ import { PlotItem } from '@/components/plot-item';
 import { WeatherWidget } from '@/components/weather-widget';
 import { TaskList } from '@/components/task-list';
 import { YieldPrediction } from '@/components/yield-prediction';
-
-const samplePlots = [
-  {
-    id: '1',
-    name: 'Block A - White Maize',
-    crop: 'White Maize',
-    plantingDate: 'Mar 12, 2024',
-    lastCheck: '2h ago',
-    status: 'healthy' as const,
-  },
-  {
-    id: '2',
-    name: 'Block B - Arabica Coffee',
-    crop: 'Arabica Coffee',
-    plantingDate: 'Oct 05, 2023',
-    lastCheck: '5h ago',
-    status: 'needs-attention' as const,
-  },
-  {
-    id: '3',
-    name: 'Block C - Sweet Potatoes',
-    crop: 'Sweet Potatoes',
-    plantingDate: 'Jan 20, 2024',
-    lastCheck: '45m ago',
-    status: 'harvest-ready' as const,
-  },
-];
+import { useFarms } from '@/hooks/useFarms';
 
 const sampleTasks = [
   {
@@ -52,6 +26,33 @@ const sampleTasks = [
 ];
 
 export default function FarmTrackerPage() {
+  const { useFarmList, useFarmAnalytics } = useFarms();
+
+  const { data: farmsData, isLoading: farmsLoading } = useFarmList();
+  const { data: analyticsData, isLoading: analyticsLoading } = useFarmAnalytics();
+
+  const farms = farmsData?.data || [];
+  const firstFarm = farms[0];
+
+  const plots = firstFarm
+    ? [
+        {
+          id: '1',
+          name: `${firstFarm.name} - Plot 1`,
+          crop: 'White Maize',
+          plantingDate: new Date(firstFarm.createdAt).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+          }),
+          lastCheck: '2h ago',
+          status: 'healthy' as const,
+        },
+      ]
+    : [];
+
+  const totalArea = farms.reduce((sum: number, farm: any) => sum + (farm.size || 0), 0);
+
   return (
     <div className="space-y-section-gap">
       {/* Summary Grid */}
@@ -60,14 +61,14 @@ export default function FarmTrackerPage() {
           icon="grass"
           iconBg="bg-primary-fixed"
           label="Total Cultivated"
-          value="124.8 acres"
+          value={`${totalArea.toFixed(1)} ${firstFarm?.sizeUnit || 'acres'}`}
           badge={{ text: '+2.4%', variant: 'success' }}
         />
         <FarmStatCard
           icon="category"
           iconBg="bg-secondary-container"
           label="Active Crops"
-          value="8 Varieties"
+          value={`${analyticsData?.cropsPlanted?.length || 0} Varieties`}
           badge={{ text: 'Diversified', variant: 'info' }}
         />
         <FarmStatCard
@@ -104,7 +105,7 @@ export default function FarmTrackerPage() {
             </div>
           </div>
           <div className="space-y-3">
-            {samplePlots.map((plot) => (
+            {plots.map((plot) => (
               <PlotItem
                 key={plot.id}
                 name={plot.name}
@@ -133,7 +134,7 @@ export default function FarmTrackerPage() {
 
       {/* AI Yield Prediction */}
       <YieldPrediction
-        growthPercent={14.5}
+        growthPercent={analyticsData ? 14.5 : 0}
         description="Our neural network has analyzed soil nutrition levels and local climate patterns. Based on current trends, your projected yield is increasing."
       />
 

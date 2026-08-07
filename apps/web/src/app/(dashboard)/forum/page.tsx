@@ -4,38 +4,9 @@ import { useState } from 'react';
 import { ForumPost } from '@/components/forum-post';
 import { HubActivity } from '@/components/hub-activity';
 import { TopExperts } from '@/components/top-experts';
+import { useCommunity } from '@/hooks/useCommunity';
 
 const categories = ['All Discussions', 'General', 'Equipment', 'Crops', 'Livestock'];
-
-const samplePosts = [
-  {
-    author: { name: 'David Kamau' },
-    category: 'Crops',
-    title: 'Best practices for Maize cultivation in the Rift Valley during dry spells?',
-    content: "I've noticed changing weather patterns affecting early planting. What drought-resistant maize varieties have you successfully grown in Nakuru county recently? Looking for advice on optimizing irrigation with limited water supply.",
-    timeAgo: '2 hours ago',
-    likes: 24,
-    comments: 12,
-  },
-  {
-    author: { name: 'Grace Wanjiku' },
-    category: 'Livestock',
-    title: 'Managing tick-borne diseases in dairy cattle post-rainy season',
-    content: 'With the recent heavy rains in Central Kenya, I\'m seeing an uptick in tick infestations despite regular dipping. Has anyone switched to a different acaricide brand with better results? Let\'s discuss herd management strategies.',
-    timeAgo: '5 hours ago',
-    likes: 45,
-    comments: 8,
-  },
-  {
-    author: { name: 'John Mutua', initials: 'JM' },
-    category: 'Equipment',
-    title: 'Review: Solar-powered water pumps for smallholder farms',
-    content: 'I recently invested in a 200W solar water pump for my 2-acre tomato farm in Machakos. It\'s been a game changer for reducing fuel costs. Here is a breakdown of the installation process and ROI calculations for those considering the switch.',
-    timeAgo: '1 day ago',
-    likes: 112,
-    comments: 34,
-  },
-];
 
 const sampleExperts = [
   { name: 'Dr. Omondi', title: 'Agronomist', points: '2.4k pts' },
@@ -45,6 +16,16 @@ const sampleExperts = [
 
 export default function ForumPage() {
   const [selectedCategory, setSelectedCategory] = useState('All Discussions');
+
+  const { useQuestions, useCategories } = useCommunity();
+
+  const { data: categoriesData } = useCategories();
+  const { data: questionsData, isLoading } = useQuestions({
+    sort: 'recent',
+    limit: 20,
+  });
+
+  const questions = questionsData?.data || [];
 
   return (
     <div className="space-y-section-gap">
@@ -77,9 +58,24 @@ export default function ForumPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg">
         {/* Feed */}
         <div className="lg:col-span-8 flex flex-col gap-md">
-          {samplePosts.map((post, index) => (
-            <ForumPost key={index} {...post} />
-          ))}
+          {isLoading ? (
+            <div className="text-center py-8 text-secondary">Loading discussions...</div>
+          ) : questions.length > 0 ? (
+            questions.map((question: any) => (
+              <ForumPost
+                key={question.id}
+                author={{ name: question.user?.name || 'Anonymous' }}
+                category={question.category?.name || 'General'}
+                title={question.title}
+                content={question.content}
+                timeAgo={new Date(question.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                likes={question.voteCount || 0}
+                comments={question.answerCount || 0}
+              />
+            ))
+          ) : (
+            <div className="text-center py-8 text-secondary">No discussions yet. Be the first to start one!</div>
+          )}
         </div>
 
         {/* Sidebar */}

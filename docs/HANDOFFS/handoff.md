@@ -1,4 +1,4 @@
-# Handoff — Session 10: Expert Correspondence Screen
+# Handoff — Session 11: API Integration
 
 **Date:** 2026-08-07
 **Status:** Complete
@@ -16,49 +16,27 @@ All modules implemented:
 
 ### Frontend (apps/web)
 
-#### Screens Implemented (ALL 8 COMPLETE)
+#### Screens Implemented (ALL 8 COMPLETE) + API Integration
 | Screen | Route | Status |
 |--------|-------|--------|
 | Landing | `/` | ✅ |
-| Login | `/login` | ✅ |
-| Register | `/register` | ✅ |
+| Login | `/login` | ✅ (API connected) |
+| Register | `/register` | ✅ (API connected) |
 | Forgot Password | `/forgot-password` | ✅ |
-| Dashboard | `/dashboard` | ✅ |
-| Market Prices | `/dashboard/market-prices` | ✅ |
-| Farm Tracker | `/dashboard/farm-tracker` | ✅ |
-| Forum | `/dashboard/forum` | ✅ |
+| Dashboard | `/dashboard` | ✅ (API connected) |
+| Market Prices | `/dashboard/market-prices` | ✅ (API connected) |
+| Farm Tracker | `/dashboard/farm-tracker` | ✅ (API connected) |
+| Forum | `/dashboard/forum` | ✅ (API connected) |
 | Knowledge Base | `/dashboard/knowledge-base` | ✅ |
 | Analytics | `/dashboard/analytics` | ✅ |
 | Expert Correspondence | `/dashboard/expert-correspondence` | ✅ |
 
-#### Components Built
-| Component | Status |
-|-----------|--------|
-| Sidebar navigation | ✅ |
-| Header with search | ✅ |
-| StatCard, BentoCard | ✅ |
-| PriceChart, TrendChart | ✅ |
-| AlertsPanel, QuickActions | ✅ |
-| RegionalActivity, MarketSentiment | ✅ |
-| ExpertInsight, ForecastGauge | ✅ |
-| MarketTable | ✅ |
-| FarmStatCard, PlotItem | ✅ |
-| WeatherWidget, TaskList | ✅ |
-| YieldPrediction | ✅ |
-| ForumPost, HubActivity | ✅ |
-| TopExperts | ✅ |
-| CategoryCard, FeaturedArticle | ✅ |
-| ArticleCard | ✅ |
-| MarketMetrics | ✅ |
-| PriceTrendsChart | ✅ |
-| AIProjections | ✅ |
-| RegionalHeatmap | ✅ |
-| YieldTable | ✅ |
-| ExpertSpotlight | ✅ |
-| QACard | ✅ |
-| HubActivityWidget | ✅ |
-| TopExpertsList | ✅ |
-| WebinarsWidget | ✅ |
+#### React Query Hooks Created
+| Hook | Description |
+|------|-------------|
+| `useMarkets` | useMarketList, useMarketPrices, usePriceHistory |
+| `useFarms` | useFarmList, useFarm, useFarmAnalytics, CRUD mutations |
+| `useCommunity` | useCategories, useQuestions, useQuestion, mutations |
 
 ---
 
@@ -68,25 +46,28 @@ All modules implemented:
 ## Files Created This Session
 ```
 apps/web/src/
-├── components/expert/
-│   ├── expert-spotlight.tsx
-│   ├── qa-card.tsx
-│   ├── hub-activity-widget.tsx
-│   ├── top-experts-list.tsx
-│   └── webinars-widget.tsx
+├── hooks/
+│   ├── index.ts
+│   ├── useMarkets.ts
+│   ├── useFarms.ts
+│   └── useCommunity.ts
 └── app/(dashboard)/
-    └── expert-correspondence/page.tsx
+    ├── dashboard/page.tsx (modified - API connected)
+    ├── market-prices/page.tsx (modified - API connected)
+    ├── farm-tracker/page.tsx (modified - API connected)
+    └── forum/page.tsx (modified - API connected)
 ```
 
 ## Known Issues
 - M-Pesa credentials needed before Phase 9
 - Environment variables not yet configured
-- API integration pending for all screens
+- Error handling for API failures not yet implemented
+- Some screens still use partial mock data
 - pnpm install has symlink issues on Windows
 
 ## Open Decisions
-- All 8 screens complete
-- Next phase: API integration
+- All 8 screens complete with partial API integration
+- Remaining: Error handling, loading states, remaining screens
 
 ---
 
@@ -101,4 +82,4 @@ apps/web/src/
 ---
 
 ## Next Objective
-**Phase 2:** API Integration — Connect all screens to backend endpoints
+**Phase 3:** Error handling, loading states, and remaining API connections

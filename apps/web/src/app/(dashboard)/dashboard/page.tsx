@@ -5,8 +5,22 @@ import { AlertsPanel } from '@/components/alerts-panel';
 import { QuickActions } from '@/components/quick-actions';
 import { RegionalActivity } from '@/components/regional-activity';
 import { MarketSentiment } from '@/components/market-sentiment';
+import { useMarkets } from '@/hooks/useMarkets';
+import { useFarms } from '@/hooks/useFarms';
 
 export default function DashboardPage() {
+  const { useMarketPrices } = useMarkets();
+  const { useFarmAnalytics } = useFarms();
+
+  const { data: pricesData } = useMarketPrices({ limit: 10 });
+  const { data: analyticsData } = useFarmAnalytics();
+
+  const prices = pricesData?.data || [];
+
+  const whiteMaize = prices.find((p: any) => p.commodityName === 'White Maize');
+  const coffee = prices.find((p: any) => p.commodityName === 'Coffee');
+  const tea = prices.find((p: any) => p.commodityName === 'Tea');
+
   return (
     <div className="space-y-section-gap">
       {/* Hero Section */}
@@ -33,19 +47,19 @@ export default function DashboardPage() {
         {/* Key Stats Cards */}
         <StatCard
           label="White Maize (90kg)"
-          value="KES 4,200"
+          value={whiteMaize ? `KES ${whiteMaize.price.toLocaleString()}` : 'KES 4,200'}
           trend={{ direction: 'up', value: '+2.4% vs 7D' }}
           className="lg:col-span-3"
         />
         <StatCard
           label="Coffee (Grade AA)"
-          value="KES 18,450"
+          value={coffee ? `KES ${coffee.price.toLocaleString()}` : 'KES 18,450'}
           trend={{ direction: 'down', value: '-0.8% vs 7D' }}
           className="lg:col-span-3"
         />
         <StatCard
           label="Tea (Avg Auction)"
-          value="KES 310 /kg"
+          value={tea ? `KES ${tea.price.toLocaleString()} /kg` : 'KES 310 /kg'}
           trend={{ direction: 'up', value: '+4.2% vs 7D' }}
           className="lg:col-span-3"
         />

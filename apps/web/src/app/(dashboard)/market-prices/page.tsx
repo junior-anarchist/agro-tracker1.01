@@ -5,61 +5,25 @@ import { TrendChart } from '@/components/trend-chart';
 import { ExpertInsight } from '@/components/expert-insight';
 import { ForecastGauge } from '@/components/forecast-gauge';
 import { MarketTable } from '@/components/market-table';
+import { useMarkets } from '@/hooks/useMarkets';
 
 const commodities = ['White Maize', 'Arabica Coffee', 'KTDA Tea', 'Grains', 'Fertilizers'];
-
-const sampleMarkets = [
-  {
-    id: '1',
-    name: 'Nairobi Central',
-    subname: 'Wakulima Market',
-    price: '4,850.00',
-    change: '+1.2%',
-    isPositiveChange: true,
-    volume: '12,450',
-    trend: [12, 15, 18, 10, 8, 14, 10, 12, 4, 6],
-    status: 'stable' as const,
-  },
-  {
-    id: '2',
-    name: 'Mombasa',
-    subname: 'Mombasa Old Town',
-    price: '4,720.00',
-    change: '+0.8%',
-    isPositiveChange: true,
-    volume: '8,230',
-    trend: [10, 12, 14, 16, 15, 18, 14, 16, 12, 14],
-    status: 'rising' as const,
-  },
-  {
-    id: '3',
-    name: 'Kisumu',
-    subname: 'Kisumu Market',
-    price: '4,650.00',
-    change: '-0.5%',
-    isPositiveChange: false,
-    volume: '6,780',
-    trend: [18, 16, 14, 12, 14, 16, 18, 14, 16, 18],
-    status: 'falling' as const,
-  },
-  {
-    id: '4',
-    name: 'Nakuru',
-    subname: 'Nakuru Central',
-    price: '4,520.00',
-    change: '+2.1%',
-    isPositiveChange: true,
-    volume: '9,540',
-    trend: [8, 10, 12, 14, 16, 18, 16, 14, 12, 10],
-    status: 'rising' as const,
-  },
-];
 
 export default function MarketPricesPage() {
   const [selectedCommodity, setSelectedCommodity] = useState('White Maize');
   const [selectedPeriod, setSelectedPeriod] = useState('1M');
 
   const periods = ['1W', '1M', '1Y'];
+
+  const { useMarketPrices, usePriceHistory } = useMarkets();
+
+  const { data: pricesData, isLoading: pricesLoading } = useMarketPrices({
+    limit: 20,
+  });
+
+  const { data: historyData, isLoading: historyLoading } = usePriceHistory({
+    days: selectedPeriod === '1W' ? 7 : selectedPeriod === '1M' ? 30 : 365,
+  });
 
   return (
     <div className="space-y-section-gap">
@@ -162,7 +126,21 @@ export default function MarketPricesPage() {
               Export CSV
             </button>
           </div>
-          <MarketTable markets={sampleMarkets} />
+          <MarketTable
+            markets={
+              pricesData?.data?.map((market: any) => ({
+                id: market.id,
+                name: market.name,
+                subname: market.county || market.region || '',
+                price: market.price || '0',
+                change: market.change || '0%',
+                isPositiveChange: market.isPositiveChange ?? true,
+                volume: market.volume || '0',
+                trend: market.trend || [],
+                status: market.status || 'stable',
+              })) || []
+            }
+          />
         </div>
       </div>
     </div>
