@@ -8,6 +8,7 @@ import { MarketsModule } from './modules/markets/markets.module';
 import { CommoditiesModule } from './modules/commodities/commodities.module';
 import { FarmsModule } from './modules/farms/farms.module';
 import { CommunityModule } from './modules/community/community.module';
+import { MpesaModule } from './modules/mpesa/mpesa.module';
 import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
@@ -30,6 +31,7 @@ import { PrismaModule } from './prisma/prisma.module';
     CommoditiesModule,
     FarmsModule,
     CommunityModule,
+    MpesaModule,
   ],
 })
 export class AppModule {}

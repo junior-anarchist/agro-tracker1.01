@@ -78,6 +78,24 @@ NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
 
 ---
 
+## M-Pesa (Safaricom Daraja API)
+
+### Setup Instructions
+1. Create account at [Safaricom Developer Portal](https://developer.safaricom.co.ke)
+2. Create an app and get Consumer Key/Secret
+3. Configure sandbox for testing, production for live
+
+MPESA_CONSUMER_KEY=        # From Safaricom Developer Portal
+MPESA_CONSUMER_SECRET=     # From Safaricom Developer Portal
+MPESA_SHORTCODE=            # Your M-Pesa shortcode (e.g., 174379 for sandbox)
+MPESA_PASSKEY=              # From Safaricom Developer Portal
+MPESA_INITIATOR_NAME=       # Security credential name
+MPESA_SECURITY_CREDENTIAL=  # Encrypted security credential
+MPESA_CALLBACK_URL=        # Your callback URL (e.g., https://yourdomain.com/api/mpesa/callback)
+MPESA_BASE_URL=            # https://sandbox.safaricom.co.ke (sandbox) or https://api.safaricom.co.ke (production)
+
+---
+
 ## Email
 
 SMTP_HOST=

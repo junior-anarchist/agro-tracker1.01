@@ -453,6 +453,43 @@ model Payment {
   @@index([subscriptionId])
 }
 
+model MpesaTransaction {
+  id                  String   @id @default(uuid())
+  userId              String?
+  user                User?    @relation(fields: [userId], references: [id])
+  transactionType     MpesaTransactionType
+  transactionId       String?
+  amount              Decimal? @db.Decimal(12, 2)
+  phoneNumber         String?
+  accountReference    String?
+  status              MpesaTransactionStatus @default(PENDING)
+  resultCode          Int?
+  resultDesc          String?
+  merchantRequestId   String?
+  checkoutRequestId   String?  @unique
+  rawResponse         Json?
+  processedAt         DateTime?
+  createdAt           DateTime @default(now())
+
+  @@index([userId])
+  @@index([checkoutRequestId])
+  @@index([status])
+}
+
+enum MpesaTransactionType {
+  STK_PUSH
+  C2B
+  B2C
+  REVERSAL
+}
+
+enum MpesaTransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
 model Notification {
   id        String   @id @default(uuid())
   userId    String
