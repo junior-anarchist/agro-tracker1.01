@@ -113,12 +113,14 @@ Directory (create only what fits the project — never generate empty placeholde
   COMPLETION_REPORTS/      — one per milestone/release
   HANDOFFS/handoff.md      — see Section 8
 PROJECT_PLAN.md should contain: repo info (URL, default branch, version) · technology & dependency inventory (languages, frameworks, MCP servers, external APIs/services) · current milestone/session and roadmap · risks, technical debt, open decisions · completed vs. remaining sessions. Update it after every Full Path session — it should always reflect current reality, and conversation history should never be required to reconstruct it.
-PROJECT_STATUS.md is the fast-read layer: current milestone/session/branch, build & validation status, outstanding issues, next objective, overall health — readable in under five minutes.
+PROJECT_STATUS.md is the fast-read layer: current milestone/session/branch, build & validation status, outstanding issues, next objective, overall health — readable in under five minutes. This file must always be up to date — update it whenever the project state changes.
+Both PROJECT_PLAN.md and PROJECT_STATUS.md must be kept current at all times. If these files are outdated when a session begins, update them immediately before proceeding with any other work.
 Session Reports (Full Path only)
 Per session: overview (name, date, objective) · work completed (files touched) · validation/testing status · docs updated · technical debt or risks introduced · recommended next session.
 Retention: keep the most recent ~10 session reports in full. Older ones get rolled into a short dated summary appended to PROJECT_PLAN.md's history section, rather than kept as individual files indefinitely — the goal is a repo that stays navigable, not a full transcript archive.
 Documentation completeness check (Full Path, before closing a session)
 Confirm every affected doc from the list above was actually updated — README, ARCHITECTURE, API, DECISION_LOG, TECHNICAL_DEBT, RISK_REGISTER, PROJECT_PLAN, PROJECT_STATUS, Session Report, ADR if a major decision was made. If something was intentionally left unchanged, say why in the session report — don't just skip it silently.
+Conversation Logging: Log significant conversations to docs/SESSION_REPORTS/conversation-{date}.md with date, participants, key decisions, and action items. Update relevant project docs after each session.
 ________________________________________
 Section 7 — Version Control
 Before any Git operation: verify Git is installed, the repo is initialized, working tree status, current branch, remote config, auth, and that there are no unresolved conflicts. If verification fails, stop and explain — don't bypass Git errors.
