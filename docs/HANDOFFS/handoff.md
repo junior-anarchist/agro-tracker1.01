@@ -1,4 +1,4 @@
-# Handoff — Session 9: Knowledge Base + Analytics Screens
+# Handoff — Session 10: Expert Correspondence Screen
 
 **Date:** 2026-08-07
 **Status:** Complete
@@ -16,7 +16,7 @@ All modules implemented:
 
 ### Frontend (apps/web)
 
-#### Screens Implemented
+#### Screens Implemented (ALL 8 COMPLETE)
 | Screen | Route | Status |
 |--------|-------|--------|
 | Landing | `/` | ✅ |
@@ -29,6 +29,7 @@ All modules implemented:
 | Forum | `/dashboard/forum` | ✅ |
 | Knowledge Base | `/dashboard/knowledge-base` | ✅ |
 | Analytics | `/dashboard/analytics` | ✅ |
+| Expert Correspondence | `/dashboard/expert-correspondence` | ✅ |
 
 #### Components Built
 | Component | Status |
@@ -53,6 +54,11 @@ All modules implemented:
 | AIProjections | ✅ |
 | RegionalHeatmap | ✅ |
 | YieldTable | ✅ |
+| ExpertSpotlight | ✅ |
+| QACard | ✅ |
+| HubActivityWidget | ✅ |
+| TopExpertsList | ✅ |
+| WebinarsWidget | ✅ |
 
 ---
 
@@ -62,19 +68,14 @@ All modules implemented:
 ## Files Created This Session
 ```
 apps/web/src/
-├── components/
-│   ├── category-card.tsx
-│   ├── featured-article.tsx
-│   ├── article-card.tsx
-│   └── analytics/
-│       ├── market-metrics.tsx
-│       ├── price-trends-chart.tsx
-│       ├── ai-projections.tsx
-│       ├── regional-heatmap.tsx
-│       └── yield-table.tsx
+├── components/expert/
+│   ├── expert-spotlight.tsx
+│   ├── qa-card.tsx
+│   ├── hub-activity-widget.tsx
+│   ├── top-experts-list.tsx
+│   └── webinars-widget.tsx
 └── app/(dashboard)/
-    ├── knowledge-base/page.tsx
-    └── analytics/page.tsx
+    └── expert-correspondence/page.tsx
 ```
 
 ## Known Issues
@@ -84,7 +85,8 @@ apps/web/src/
 - pnpm install has symlink issues on Windows
 
 ## Open Decisions
-- Expert Correspondence screen remains
+- All 8 screens complete
+- Next phase: API integration
 
 ---
 
@@ -99,4 +101,4 @@ apps/web/src/
 ---
 
 ## Next Objective
-**Session 10:** Expert Correspondence screen (final screen)
+**Phase 2:** API Integration — Connect all screens to backend endpoints
