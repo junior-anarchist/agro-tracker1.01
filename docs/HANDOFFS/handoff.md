@@ -1,4 +1,4 @@
-# Handoff — Session 4: Frontend Dashboard
+# Handoff — Session 5: Auth Pages & Landing
 
 **Date:** 2026-08-07
 **Status:** Complete
@@ -7,59 +7,55 @@
 
 ## Completed Work
 
-### Repository Setup
-- Git initialized with `main` as default branch
-- Remote configured: `https://github.com/junior-anarchist/agro-tracker1.01.git`
-
 ### Backend (apps/api)
-All modules implemented and committed:
-- Auth (JWT + refresh tokens)
-- Users, Health
+All modules implemented:
+- Auth, Users, Health
 - Markets, Commodities
 - Farms (full CRUD + sub-resources)
 - Community (forum + Q&A + votes)
 
 ### Frontend (apps/web)
-Dashboard implemented with design system:
 
+#### Auth System
 | Component | Status |
 |-----------|--------|
-| Tailwind config with design tokens | ✅ |
-| Bento Card grid system | ✅ |
-| Sidebar navigation | ✅ |
-| Header with search + notifications | ✅ |
-| Stat cards (4 KPIs) | ✅ |
-| Price chart with period selector | ✅ |
-| Alerts panel | ✅ |
-| Quick actions | ✅ |
-| Regional activity grid | ✅ |
-| Market sentiment gauge | ✅ |
+| API client (`lib/api.ts`) | ✅ |
+| Auth context (`lib/auth.tsx`) | ✅ |
+| Login page (`/login`) | ✅ |
+| Register page (`/register`) | ✅ |
+| Forgot password (`/forgot-password`) | ✅ |
+
+#### Landing Page (`/`)
+- Header with Sign in / Get Started
+- Hero section with CTAs
+- Features grid (6 cards)
+- CTA section
+- Footer
+
+#### Dashboard (`/dashboard`)
+- Design system implemented
+- Sidebar navigation
+- Stat cards, price chart, alerts, quick actions
+- Regional activity, market sentiment
 
 ---
 
 ## Current Branch
-`main` — 3 commits ahead of origin (not pushed)
+`main` — unstaged changes ready to commit
 
 ## Files Created This Session
 ```
-apps/web/
-├── tailwind.config.ts
-├── src/app/
-│   ├── globals.css
-│   ├── page.tsx (redirects to /dashboard)
-│   └── (dashboard)/
-│       ├── layout.tsx
-│       └── dashboard/page.tsx
-└── src/components/
-    ├── sidebar.tsx
-    ├── header.tsx
-    ├── stat-card.tsx
-    ├── bento-card.tsx
-    ├── price-chart.tsx
-    ├── alerts-panel.tsx
-    ├── quick-actions.tsx
-    ├── regional-activity.tsx
-    └── market-sentiment.tsx
+apps/web/src/
+├── lib/
+│   ├── api.ts
+│   └── auth.tsx
+├── app/
+│   ├── layout.tsx (updated)
+│   ├── page.tsx (landing page)
+│   └── (auth)/
+│       ├── login/page.tsx
+│       ├── register/page.tsx
+│       └── forgot-password/page.tsx
 ```
 
 ## Known Issues
@@ -67,7 +63,7 @@ apps/web/
 - Environment variables not yet configured
 
 ## Open Decisions
-- Auth pages implementation order (login/register vs OAuth)
+- Protected route wrapper not yet implemented
 - Additional screens: Market Prices, Farm Tracker, Forum, Knowledge Base, Analytics, Expert Correspondence
 
 ---
@@ -83,4 +79,4 @@ apps/web/
 ---
 
 ## Next Objective
-**Session 5:** Auth pages (login, register, password reset) or continue with remaining screens
+**Session 6:** Market Prices screen — commodity prices with filtering and historical charts
