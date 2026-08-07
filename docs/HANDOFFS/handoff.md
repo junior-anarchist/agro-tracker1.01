@@ -1,4 +1,4 @@
-# Handoff — Session 3: Backend APIs
+# Handoff — Session 4: Frontend Dashboard
 
 **Date:** 2026-08-07
 **Status:** Complete
@@ -11,63 +11,71 @@
 - Git initialized with `main` as default branch
 - Remote configured: `https://github.com/junior-anarchist/agro-tracker1.01.git`
 
-### Monorepo Structure
-- **Turbo + pnpm workspaces** configured
-- **apps/api** — NestJS backend
-- **apps/web** — Next.js frontend
-- **packages/types** — Shared TypeScript types
-- **packages/typescript-config** — Shared tsconfig presets
-- **docker/** — Docker Compose (PostgreSQL 16 + Redis 7)
+### Backend (apps/api)
+All modules implemented and committed:
+- Auth (JWT + refresh tokens)
+- Users, Health
+- Markets, Commodities
+- Farms (full CRUD + sub-resources)
+- Community (forum + Q&A + votes)
 
-### Backend Modules Implemented
+### Frontend (apps/web)
+Dashboard implemented with design system:
 
-| Module | Endpoints |
-|--------|-----------|
-| **Auth** | POST /auth/register, /login, /refresh, /logout |
-| **Users** | GET/PATCH /users/me |
-| **Health** | GET /health |
-| **Markets** | GET /markets, /markets/:id, /markets/prices, /markets/history |
-| **Commodities** | GET /commodities, /commodities/:id, /commodities/prices/latest |
-| **Farms** | Full CRUD /farms, /farms/:id, /farms/:id/fields, /farms/:id/records, /farms/:id/harvests, /farms/:id/expenses, /farms/:id/sales, /farms/analytics |
-| **Community** | GET/POST /community/questions, /community/questions/:id, /community/questions/:id/answers, /community/answers/:id, /community/comments, /community/votes, /community/categories |
-
-### Design Files Available
-Located in `docs/HANDOFFS/`:
-- `agro_tracker_2.0/` — Design system (colors, typography, spacing)
-- `agro_tracker_2.0_dashboard_unified/` — Dashboard desktop + mobile
-- `agro_tracker_2.0_market_prices_unified/` — Market prices desktop + mobile
-- `agro_tracker_2.0_farm_tracker_unified/` — Farm tracker desktop + mobile
-- `agro_tracker_2.0_community_hub_unified/` — Community hub desktop
-- `agro_tracker_2.0_public_forum_unified/` — Public forum desktop + mobile
-- `agro_tracker_2.0_knowledge_base_unified/` — Knowledge base desktop + mobile
-- `agro_tracker_2.0_analytics_unified/` — Analytics desktop + mobile
-- `agro_tracker_2.0_expert_correspondence_unified/` — Expert correspondence desktop
+| Component | Status |
+|-----------|--------|
+| Tailwind config with design tokens | ✅ |
+| Bento Card grid system | ✅ |
+| Sidebar navigation | ✅ |
+| Header with search + notifications | ✅ |
+| Stat cards (4 KPIs) | ✅ |
+| Price chart with period selector | ✅ |
+| Alerts panel | ✅ |
+| Quick actions | ✅ |
+| Regional activity grid | ✅ |
+| Market sentiment gauge | ✅ |
 
 ---
 
 ## Current Branch
-`main` — modified working tree (to be committed)
+`main` — 3 commits ahead of origin (not pushed)
 
-## Files Modified/Created
-- `apps/api/src/app.module.ts` — Updated with new modules
-- `apps/api/src/modules/markets/` — Markets module
-- `apps/api/src/modules/commodities/` — Commodities module
-- `apps/api/src/modules/farms/` — Farms module
-- `apps/api/src/modules/community/` — Community module
+## Files Created This Session
+```
+apps/web/
+├── tailwind.config.ts
+├── src/app/
+│   ├── globals.css
+│   ├── page.tsx (redirects to /dashboard)
+│   └── (dashboard)/
+│       ├── layout.tsx
+│       └── dashboard/page.tsx
+└── src/components/
+    ├── sidebar.tsx
+    ├── header.tsx
+    ├── stat-card.tsx
+    ├── bento-card.tsx
+    ├── price-chart.tsx
+    ├── alerts-panel.tsx
+    ├── quick-actions.tsx
+    ├── regional-activity.tsx
+    └── market-sentiment.tsx
+```
 
 ## Known Issues
-- M-Pesa credentials needed before Phase 8
+- M-Pesa credentials needed before Phase 9
 - Environment variables not yet configured
 
 ## Open Decisions
-- M-Pesa integration approach (Daraja API vs SDK)
+- Auth pages implementation order (login/register vs OAuth)
+- Additional screens: Market Prices, Farm Tracker, Forum, Knowledge Base, Analytics, Expert Correspondence
 
 ---
 
 ## Next Session Recommended Actions
 
 1. **Install dependencies** — `pnpm install` in root
-2. **Configure environment** — Create `.env` files from ENVIRONMENT.md
+2. **Configure environment** — Create `.env` files
 3. **Start Docker** — `docker compose -f docker/docker-compose.yml up -d`
 4. **Generate Prisma client** — `cd apps/api && npx prisma generate`
 5. **Build and verify** — `pnpm build` then `pnpm dev`
@@ -75,4 +83,4 @@ Located in `docs/HANDOFFS/`:
 ---
 
 ## Next Objective
-**Phase 2:** Implement frontend — Dashboard (drives design language), Auth pages, then other screens
+**Session 5:** Auth pages (login, register, password reset) or continue with remaining screens
