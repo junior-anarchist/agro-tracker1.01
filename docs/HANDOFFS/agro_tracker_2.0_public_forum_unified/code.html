@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Public Forum - Agro-Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "info": "#3B82F6",
+                      "slate-50": "#F8FAFC",
+                      "slate-900": "#0F172A",
+                      "on-tertiary-fixed": "#2a1700",
+                      "on-secondary-fixed-variant": "#76330d",
+                      "error": "#EF4444",
+                      "on-primary-fixed": "#002114",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-surface-variant": "#414844",
+                      "success": "#10B981",
+                      "secondary-container": "#fd9e70",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "earth-brown-light": "#A16207",
+                      "secondary-fixed": "#ffdbcc",
+                      "warning": "#F59E0B",
+                      "primary-fixed": "#c1ecd4",
+                      "inverse-surface": "#213145",
+                      "premium-gold-gradient": "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)",
+                      "outline-variant": "#c1c8c2",
+                      "inverse-primary": "#a5d0b9",
+                      "secondary-fixed-dim": "#ffb693",
+                      "on-primary": "#ffffff",
+                      "forest-green-muted": "#2D6A4F",
+                      "surface-container-low": "#eff4ff",
+                      "on-primary-container": "#86af99",
+                      "background": "#f8f9ff",
+                      "surface-bright": "#f8f9ff",
+                      "surface-container-high": "#dce9ff",
+                      "surface-container": "#e5eeff",
+                      "primary-fixed-dim": "#a5d0b9",
+                      "secondary": "#944a23",
+                      "on-secondary-fixed": "#351000",
+                      "tertiary-container": "#563400",
+                      "on-tertiary-container": "#e79400",
+                      "on-tertiary": "#ffffff",
+                      "tertiary": "#382100",
+                      "primary-container": "#1b4332",
+                      "on-primary-fixed-variant": "#274e3d",
+                      "on-surface": "#0b1c30",
+                      "on-secondary-container": "#76340e",
+                      "on-background": "#0b1c30",
+                      "surface-dim": "#cbdbf5",
+                      "tertiary-fixed": "#ffddb8",
+                      "surface-container-lowest": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#3f6653",
+                      "primary": "#012d1d",
+                      "surface-variant": "#d3e4fe",
+                      "on-error-container": "#93000a",
+                      "surface": "#f8f9ff",
+                      "outline": "#717973",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "inverse-on-surface": "#eaf1ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "max-width": "1440px",
+                      "xs": "4px",
+                      "2xl": "48px",
+                      "unit": "4px",
+                      "margin-mobile": "16px",
+                      "xl": "32px",
+                      "margin-desktop": "32px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "caption": [
+                              "Inter"
+                      ],
+                      "h1-mobile": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "h1": [
+                              "Inter"
+                      ],
+                      "h3": [
+                              "Inter"
+                      ],
+                      "h2": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "h2-mobile": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "h1-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "h1": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "h3": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "h2": [
+                              "36px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "h2-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; }
+      </style>
+</head>
+<body class="bg-surface text-on-surface flex flex-col md:flex-row min-h-screen">
+<!-- SideNavBar -->
+<nav class="bg-white dark:bg-slate-900 font-label-md text-label-md h-screen w-64 fixed left-0 top-0 hidden md:flex flex-col border-r border-outline-variant dark:border-outline py-lg space-y-md">
+<div class="px-md pb-md border-b border-outline-variant dark:border-outline mb-md">
+<h1 class="font-h3 text-h3 font-bold text-primary">Agro-Tracker</h1>
+<p class="text-forest-green-muted dark:text-primary-fixed-dim mt-xs">Agricultural Intelligence</p>
+</div>
+<div class="flex-grow px-sm">
+<a class="flex items-center px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer active:translate-x-1 mb-xs" href="#">
+<span class="material-symbols-outlined mr-md">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+<a class="flex items-center px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer active:translate-x-1 mb-xs" href="#">
+<span class="material-symbols-outlined mr-md">trending_up</span>
+<span class="">Market Prices</span>
+</a>
+<a class="flex items-center px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer active:translate-x-1 mb-xs" href="#">
+<span class="material-symbols-outlined mr-md">analytics</span>
+<span class="">Analytics</span>
+</a>
+<a class="flex items-center px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer active:translate-x-1 mb-xs" href="#">
+<span class="material-symbols-outlined mr-md">agriculture</span>
+<span class="">Farm Tracker</span>
+</a>
+<a class="flex items-center px-md py-sm rounded-lg font-bold border-r-4 border-primary hover:bg-surface-container transition-all cursor-pointer active:translate-x-1 mb-xs bg-primary-container text-white" href="#">
+<span class="material-symbols-outlined mr-md" style="font-variation-settings: 'FILL' 1;">forum</span>
+<span class="">Forum</span>
+</a>
+<a class="flex items-center px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer active:translate-x-1 mb-xs" href="#">
+<span class="material-symbols-outlined mr-md">menu_book</span>
+<span class="">Knowledge Base</span>
+</a>
+</div>
+<div class="px-md pt-md border-t border-outline-variant dark:border-outline mt-auto">
+<button class="w-full bg-forest-green-muted text-white rounded-lg py-sm font-label-md hover:bg-primary-container transition-colors mb-md flex justify-center items-center">
+<span class="material-symbols-outlined mr-sm text-sm">add</span> New Discussion
+            </button>
+<a class="flex items-center px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer mb-xs" href="#">
+<span class="material-symbols-outlined mr-md">help</span>
+<span class="">Support</span>
+</a>
+<a class="flex items-center px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined mr-md">logout</span>
+<span class="">Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar (Mobile) -->
+<header class="bg-surface dark:bg-surface-container-low font-h2-mobile text-h2-mobile md:font-h2 md:text-h2 fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center px-margin-mobile h-16 w-full md:hidden">
+<div class="font-h3 text-h3 font-bold text-primary dark:text-primary-fixed">Agro-Tracker</div>
+<div class="flex items-center gap-md text-primary dark:text-primary-fixed">
+<span class="material-symbols-outlined cursor-pointer active:scale-95 hover:bg-surface-container-high transition-colors p-xs rounded-full">search</span>
+<span class="material-symbols-outlined cursor-pointer active:scale-95 hover:bg-surface-container-high transition-colors p-xs rounded-full">notifications</span>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-outline cursor-pointer object-cover" data-alt="A detailed headshot of a Kenyan farmer wearing a straw hat and smiling against a blurred field background, bright daylight, high quality, professional photography, natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVvnvYesbv6eNkwwyxv42WvxyL5cAirM2zeGJDfQDMoxHADxIJSXQHSNXNyD8lCHFiREFG1EFAzzdCLv7feGl8ZDPrUWgN1qtgJoybwDVyg3LkNfweaNmjYu0RRrryNB3EtsIp8e_DVK4ZtWFxFaKtm_DyhUo3R7u6eCpMLIOTVpJxRjk9rjTKuaRHHeDT_BgcbsW9Wsh_rrWdzI153KMxdYESv4-CUGhPNCKe1i30DtCxgo_dqHhTfg">
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-20 md:pt-lg md:ml-64 px-margin-mobile md:px-margin-desktop pb-2xl max-w-[1440px] mx-auto w-full">
+<!-- Header Section -->
+<div class="mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h2 class="font-h2-mobile text-h2-mobile md:font-h2 md:text-h2 text-primary font-bold">Public Forum</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-sm">Connect with fellow Kenyan farmers, share insights, and discuss agricultural trends.</p>
+</div>
+<div class="flex gap-sm overflow-x-auto pb-sm md:pb-0 scrollbar-hide w-full md:w-auto">
+<button class="px-md py-sm rounded-full bg-forest-green-muted text-white font-label-md text-label-md whitespace-nowrap">All Discussions</button>
+<button class="px-md py-sm rounded-full bg-white border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors whitespace-nowrap">General</button>
+<button class="px-md py-sm rounded-full bg-white border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors whitespace-nowrap">Equipment</button>
+<button class="px-md py-sm rounded-full bg-white border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors whitespace-nowrap">Crops</button>
+<button class="px-md py-sm rounded-full bg-white border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors whitespace-nowrap">Livestock</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Feed -->
+<div class="lg:col-span-8 flex flex-col gap-md">
+<!-- Post 1 -->
+<div class="bg-white rounded-xl border border-outline-variant p-lg hover:-translate-y-0.5 transition-transform duration-200">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A portrait of a male agricultural expert in a field, wearing a checkered shirt, bright natural light, shallow depth of field, confident expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLz93hlMhC1o7HtbwmP0XNuyr4UVoSTG2KqWCj6GaPJ3_nDRH01X4_XXfB9ZfwRYj1CSvXw8UzyJYgRtTyFgMsSOaqm3o87UT40Vgru2n-_B9LIQOTpXsZ_L5vyef6UdV0OEcIbI3pvtA-V7AibtaIeqM1bRWd6A5bffozKonQDDAaUOMurbY9U3EkskYhMRwlUQSi1zgNfeWGTGKJwrzkRqbTJsqRrmbRFZuVztm44ovLD2p-yMrM9g">
+<div>
+<p class="font-label-md text-label-md text-primary font-semibold">David Kamau</p>
+<p class="font-caption text-caption text-on-surface-variant">2 hours ago</p>
+</div>
+</div>
+<span class="px-sm py-xs bg-surface-container-low text-forest-green-muted font-caption text-caption rounded">Crops</span>
+</div>
+<h3 class="font-h3 text-h3 text-primary mb-sm mt-md text-lg">Best practices for Maize cultivation in the Rift Valley during dry spells?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md line-clamp-3">I've noticed changing weather patterns affecting early planting. What drought-resistant maize varieties have you successfully grown in Nakuru county recently? Looking for advice on optimizing irrigation with limited water supply.</p>
+<div class="flex items-center gap-lg border-t border-outline-variant pt-sm mt-sm">
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-forest-green-muted transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">thumb_up</span> 24
+                        </button>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-forest-green-muted transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span> 12 Comments
+                        </button>
+</div>
+</div>
+<!-- Post 2 -->
+<div class="bg-white rounded-xl border border-outline-variant p-lg hover:-translate-y-0.5 transition-transform duration-200">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A female dairy farmer in Kenya, standing next to a cow, wearing protective gear, warm sunlight, professional agricultural setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtC6EQ8mxMUZ1Hp1LEQTe_ldZ3dIbr9gH37SlCg0w5lzodcJm1UkTtWFk6Naceh3s7KnYyeRgOjZNpJ-0KDOKAioEN3A_NR6DHdLpzDQlT3v56--HGeWOb3moSfecJl5IMMvkrODN3fxHvhz9kMcJMxXSBn_RtnSoIWteiqawZbTk9Jt-UIaf1K2dWy7zTjYvov6P33gigMqX0-W0PujQVa5YQuzYQEonIFhYCKrcA1f3Sp2wQoHI49Q">
+<div>
+<p class="font-label-md text-label-md text-primary font-semibold">Grace Wanjiku</p>
+<p class="font-caption text-caption text-on-surface-variant">5 hours ago</p>
+</div>
+</div>
+<span class="px-sm py-xs bg-surface-container-low text-forest-green-muted font-caption text-caption rounded">Livestock</span>
+</div>
+<h3 class="font-h3 text-h3 text-primary mb-sm mt-md text-lg">Managing tick-borne diseases in dairy cattle post-rainy season</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md line-clamp-3">With the recent heavy rains in Central Kenya, I'm seeing an uptick in tick infestations despite regular dipping. Has anyone switched to a different acaricide brand with better results? Let's discuss herd management strategies.</p>
+<div class="flex items-center gap-lg border-t border-outline-variant pt-sm mt-sm">
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-forest-green-muted transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">thumb_up</span> 45
+                        </button>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-forest-green-muted transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span> 8 Comments
+                        </button>
+</div>
+</div>
+<!-- Post 3 -->
+<div class="bg-white rounded-xl border border-outline-variant p-lg hover:-translate-y-0.5 transition-transform duration-200">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold border border-outline-variant">
+                                JM
+                            </div>
+<div>
+<p class="font-label-md text-label-md text-primary font-semibold">John Mutua</p>
+<p class="font-caption text-caption text-on-surface-variant">1 day ago</p>
+</div>
+</div>
+<span class="px-sm py-xs bg-surface-container-low text-forest-green-muted font-caption text-caption rounded">Equipment</span>
+</div>
+<h3 class="font-h3 text-h3 text-primary mb-sm mt-md text-lg">Review: Solar-powered water pumps for smallholder farms</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md line-clamp-3">I recently invested in a 200W solar water pump for my 2-acre tomato farm in Machakos. It's been a game changer for reducing fuel costs. Here is a breakdown of the installation process and ROI calculations for those considering the switch.</p>
+<div class="flex items-center gap-lg border-t border-outline-variant pt-sm mt-sm">
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-forest-green-muted transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">thumb_up</span> 112
+                        </button>
+<button class="flex items-center gap-xs text-on-surface-variant hover:text-forest-green-muted transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span> 34 Comments
+                        </button>
+</div>
+</div>
+</div>
+<!-- Sidebar -->
+<div class="lg:col-span-4 flex flex-col gap-lg">
+<!-- Hub Activity -->
+<div class="bg-white rounded-xl border border-outline-variant p-lg">
+<h3 class="font-label-md text-label-md text-primary font-bold mb-md uppercase tracking-wide">Hub Activity</h3>
+<ul class="space-y-md">
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-info mt-xs text-[20px]">group_add</span>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface"><span class="font-semibold">42 new farmers</span> joined this week.</p>
+<p class="font-caption text-caption text-on-surface-variant">Growing community</p>
+</div>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-warning mt-xs text-[20px]">local_fire_department</span>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface"><span class="font-semibold">Macadamia Nuts</span> is the top trending topic.</p>
+<p class="font-caption text-caption text-on-surface-variant">High market interest</p>
+</div>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-success mt-xs text-[20px]">check_circle</span>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface"><span class="font-semibold">150+ questions</span> answered today.</p>
+<p class="font-caption text-caption text-on-surface-variant">Active peer support</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Top Experts -->
+<div class="bg-white rounded-xl border border-outline-variant p-lg">
+<h3 class="font-label-md text-label-md text-primary font-bold mb-md uppercase tracking-wide">Top Experts</h3>
+<div class="space-y-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A portrait of a male agronomist in a lab coat holding a soil sample, bright clean background, professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCujzBZy0cBSi4YeyqPVeW0DC_jX4RnFa3eSpyxrnoTXjc0Kc8W-9o77uojdpZmGiztql-B1-EI8TAMx3qPdLjtiM1_iGKJLg2UuZ7rRIQEfLzXrGbN-D5ylW9-C8xiPABNuD89Zs3sOQR2MvhVljiJXyzCN_Wjxe34qcKzN3XHXUhG_zdTqVXn_qLFXyvJG8QnGg0VCBkrtAOOwjWGW9pFOTWiBO9nJZxLSblKDOuSrARsjyjFrKzc7w">
+<div>
+<p class="font-label-md text-label-md text-primary font-semibold">Dr. Omondi</p>
+<p class="font-caption text-caption text-on-surface-variant">Agronomist</p>
+</div>
+</div>
+<span class="px-xs py-xs bg-surface-container-high rounded text-forest-green-muted font-caption font-bold">2.4k pts</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A portrait of a female financial advisor for agriculture, wearing a suit, standing near a modern office window, natural light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqLH2yZC7iFOmET0HOmDaVny-7VEplNm-bz3coxvXUnoYEzU6WGIx7DWx_BuJNNBC1AKfE8JwvdyUFWst1DXqcE4Ra5qE1UAs91Gj3RnbiOBkeuYaWJM6ar9hq1cxR9_GpeLo_w3RxcXTRzUsMeQDwywNCm2G24FIoIRcNpIefSt7MuzJCy5DgrTVr7IL9NrK-IkiYgGHRytYr24wgLD2nUPmdLEioO1VBPyxKKqQ33QBXh1cxIEuAvQ">
+<div>
+<p class="font-label-md text-label-md text-primary font-semibold">Sarah Njuguna</p>
+<p class="font-caption text-caption text-on-surface-variant">Agri-Finance</p>
+</div>
+</div>
+<span class="px-xs py-xs bg-surface-container-high rounded text-forest-green-muted font-caption font-bold">1.8k pts</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A portrait of an older male farmer with weathered hands holding fresh produce, warm sunlight, authentic agricultural setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfNZyhBqsWYakA_fE6GzVHHFE0Yoc8qcoSlp2gswrVRg5HQsKhTKABMYLEct7I50mOkBbBSPfTfn-iDh3KMIpIpGh5rQ-V5QEO7n2bdcHFMOPK94-X3tCJSoLRM2gZz4SGLZpKLr_ByQ8ImFk8IXcntbZ-pMQRGMS542-bI9ocbbGeexqHGXHDe4qe5JqomgKbRT1swd-4x8yhRK5gxWSvJU5NXqxFG_Njo-eWnqQ1Jli1yS2Sxafb-Q">
+<div>
+<p class="font-label-md text-label-md text-primary font-semibold">Mzee Kipchoge</p>
+<p class="font-caption text-caption text-on-surface-variant">Veteran Farmer</p>
+</div>
+</div>
+<span class="px-xs py-xs bg-surface-container-high rounded text-forest-green-muted font-caption font-bold">1.5k pts</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+</body></html>

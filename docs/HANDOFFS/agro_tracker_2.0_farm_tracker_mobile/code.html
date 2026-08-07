@@ -1,0 +1,359 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Agro-Tracker - Farm Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#0b1c30",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-secondary-fixed-variant": "#76330d",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "success": "#10B981",
+                    "error-container": "#ffdad6",
+                    "forest-green-muted": "#2D6A4F",
+                    "surface-tint": "#3f6653",
+                    "outline-variant": "#c1c8c2",
+                    "on-tertiary-container": "#e79400",
+                    "surface-variant": "#d3e4fe",
+                    "secondary-fixed-dim": "#ffb693",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#274e3d",
+                    "slate-900": "#0F172A",
+                    "tertiary-container": "#563400",
+                    "on-secondary-fixed": "#351000",
+                    "on-surface": "#0b1c30",
+                    "primary-container": "#1b4332",
+                    "inverse-surface": "#213145",
+                    "primary-fixed-dim": "#a5d0b9",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#86af99",
+                    "secondary-fixed": "#ffdbcc",
+                    "primary-fixed": "#c1ecd4",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "surface": "#f8f9ff",
+                    "premium-gold-gradient": "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)",
+                    "earth-brown-light": "#A16207",
+                    "surface-container-low": "#eff4ff",
+                    "background": "#f8f9ff",
+                    "tertiary": "#382100",
+                    "secondary-container": "#fd9e70",
+                    "on-primary-fixed": "#002114",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "surface-container": "#e5eeff",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#a5d0b9",
+                    "primary": "#012d1d",
+                    "on-surface-variant": "#414844",
+                    "surface-dim": "#cbdbf5",
+                    "outline": "#717973",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-tertiary": "#ffffff",
+                    "slate-50": "#F8FAFC",
+                    "secondary": "#944a23",
+                    "on-error": "#ffffff",
+                    "warning": "#F59E0B",
+                    "on-secondary-container": "#76340e",
+                    "tertiary-fixed": "#ffddb8",
+                    "info": "#3B82F6",
+                    "error": "#EF4444",
+                    "on-tertiary-fixed": "#2a1700"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "margin-desktop": "32px",
+                    "max-width": "1440px",
+                    "2xl": "48px",
+                    "xl": "32px",
+                    "unit": "4px",
+                    "sm": "8px",
+                    "margin-mobile": "16px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "h1-mobile": ["Inter"],
+                    "caption": ["Inter"],
+                    "h2": ["Inter"],
+                    "h2-mobile": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h1": ["Inter"],
+                    "label-md": ["Inter"],
+                    "h3": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "h1-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "h2": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h2-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "h3": ["28px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-16 lg:pb-0 font-body-lg text-body-lg">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 dark:bg-slate-900/80 backdrop-blur-md text-forest-green-muted dark:text-primary-fixed-dim font-label-md text-label-md docked full-width top-0 sticky z-40 border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center w-full px-margin-mobile lg:px-margin-desktop py-sm lg:ml-64 lg:w-[calc(100%-16rem)]">
+<div class="flex items-center gap-4 w-full"><button class="p-2 -ml-2 lg:hidden text-on-surface-variant" onclick="document.querySelector('aside').classList.toggle('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.toggle('hidden'); setTimeout(() =&gt; document.getElementById('sidebar-backdrop').classList.toggle('opacity-0'), 10);"><span class="material-symbols-outlined">menu</span></button>
+<span class="text-h2-mobile font-h2-mobile font-bold text-primary-container lg:hidden">Agro-Tracker</span>
+<div class="hidden lg:flex w-full max-w-md">
+<!-- Search would go here if enabled on desktop -->
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 rounded-full hover:bg-surface-container-highest dark:hover:bg-slate-800 transition-all text-on-surface-variant dark:text-outline active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-highest dark:hover:bg-slate-800 transition-all text-on-surface-variant dark:text-outline active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar (Hidden on Mobile) -->
+<div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity duration-300 opacity-0 lg:hidden"></div><aside class="bg-surface-container-lowest dark:bg-slate-900 text-forest-green-muted dark:text-primary-fixed-dim font-body-lg text-body-lg h-screen w-64 fixed left-0 top-0 lg:flex flex-col border-r border-outline-variant dark:border-outline flat no shadows flex h-full py-lg px-md z-50 transition-transform duration-300 -translate-x-full lg:translate-x-0">
+<div class="mb-xl px-4"><div class="flex justify-end lg:hidden mb-4"><button class="p-2 text-on-surface-variant" onclick="document.querySelector('aside').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('opacity-0'); setTimeout(() =&gt; document.getElementById('sidebar-backdrop').classList.add('hidden'), 300);"><span class="material-symbols-outlined">close</span></button></div>
+<h1 class="text-h3 font-h3 font-bold text-forest-green-muted dark:text-primary-fixed">Agro-Tracker</h1>
+<p class="text-caption font-caption text-on-surface-variant mt-1">Agricultural Intelligence</p>
+</div>
+<nav class="flex-1 space-y-2 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Market Prices
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+                Analytics
+            </a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-forest-green-muted dark:text-primary-fixed font-bold border-r-4 border-forest-green-muted opacity-90 transition-opacity bg-surface-container-low" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">agriculture</span>
+                Farm Tracker
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">forum</span>
+                Forum
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+                Knowledge Base
+            </a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-forest-green-muted hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:text-forest-green-muted hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+                Support
+            </a>
+<button class="w-full mt-4 py-2 px-4 bg-premium-gold-gradient text-white rounded-lg font-label-md font-bold hover:opacity-90 transition-opacity">
+                Upgrade to Premium
+            </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-64 p-margin-mobile lg:p-margin-desktop max-w-max-width mx-auto space-y-lg">
+<header class="mb-lg">
+<h1 class="text-h1-mobile lg:text-h1 font-h1-mobile lg:font-h1 font-bold text-primary">Farm Tracker</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mt-2">Manage your plots, monitor health, and track tasks.</p>
+</header>
+<!-- Top Metrics (Bento Grid Style) -->
+<div class="grid grid-cols-2 lg:grid-cols-3 gap-md lg:gap-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm flex flex-col justify-between hover:-translate-y-[2px] transition-transform">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-md font-label-md text-on-surface-variant">Cultivated Acres</span>
+<span class="material-symbols-outlined text-forest-green-muted">landscape</span>
+</div>
+<div class="text-h2-mobile font-h2-mobile font-bold text-primary">1,245</div>
+<div class="text-caption font-caption text-success mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span> +12% this year
+                </div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm flex flex-col justify-between hover:-translate-y-[2px] transition-transform">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-md font-label-md text-on-surface-variant">Active Crops</span>
+<span class="material-symbols-outlined text-earth-brown-light">eco</span>
+</div>
+<div class="text-h2-mobile font-h2-mobile font-bold text-primary">4</div>
+<div class="text-caption font-caption text-on-surface-variant mt-1">Wheat, Corn, Soy, Alfalfa</div>
+</div>
+<div class="bg-primary-container border border-primary-container rounded-xl p-md shadow-sm flex flex-col justify-between col-span-2 lg:col-span-1 text-on-primary-container hover:-translate-y-[2px] transition-transform">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-md font-label-md">Next Harvest</span>
+<span class="material-symbols-outlined text-warning">calendar_clock</span>
+</div>
+<div class="text-h2-mobile font-h2-mobile font-bold text-white">14 Days</div>
+<div class="text-caption font-caption mt-1">Winter Wheat (Block A)</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Left Column: Farm Plots -->
+<div class="lg:col-span-2 space-y-md">
+<h2 class="text-h3 font-h3 font-bold text-primary mb-sm">Farm Plot Status</h2>
+<!-- Plot Cards -->
+<div class="space-y-4">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center justify-between hover:-translate-y-[2px] transition-transform shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-forest-green-muted">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</div>
+<div>
+<h3 class="text-label-md font-label-md font-bold text-primary">Block A - Winter Wheat</h3>
+<p class="text-caption font-caption text-on-surface-variant mt-1">Last check: 2 hours ago</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="px-3 py-1 bg-success/20 text-success rounded-full text-caption font-caption font-bold border border-success/30">Healthy</span>
+<span class="text-caption font-caption text-on-surface-variant mt-2">Moisture: 42%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center justify-between hover:-translate-y-[2px] transition-transform shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-earth-brown-light">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</div>
+<div>
+<h3 class="text-label-md font-label-md font-bold text-primary">Block B - Corn</h3>
+<p class="text-caption font-caption text-on-surface-variant mt-1">Last check: 5 hours ago</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="px-3 py-1 bg-warning/20 text-warning rounded-full text-caption font-caption font-bold border border-warning/30">Needs Water</span>
+<span class="text-caption font-caption text-on-surface-variant mt-2">Moisture: 28%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center justify-between hover:-translate-y-[2px] transition-transform shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-forest-green-muted">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</div>
+<div>
+<h3 class="text-label-md font-label-md font-bold text-primary">Block C - Soybeans</h3>
+<p class="text-caption font-caption text-on-surface-variant mt-1">Last check: 1 day ago</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="px-3 py-1 bg-success/20 text-success rounded-full text-caption font-caption font-bold border border-success/30">Healthy</span>
+<span class="text-caption font-caption text-on-surface-variant mt-2">Moisture: 45%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Weather & Tasks -->
+<div class="space-y-lg">
+<!-- Weather Widget -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+<h2 class="text-label-md font-label-md font-bold text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-info">partly_cloudy_day</span>
+                        Weather Outlook (Nakuru)
+                    </h2>
+<div class="flex items-center justify-between">
+<div>
+<div class="text-h1-mobile font-h1-mobile font-bold text-primary">24°C</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Partly Cloudy</div>
+</div>
+<div class="text-right text-caption font-caption text-on-surface-variant space-y-1">
+<p class="">Precip: 10%</p>
+<p class="">Humidity: 65%</p>
+<p class="">Wind: 12 km/h</p>
+</div>
+</div>
+</div>
+<!-- Upcoming Tasks -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md shadow-sm">
+<h2 class="text-label-md font-label-md font-bold text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-forest-green-muted">checklist</span>
+                        Upcoming Tasks
+                    </h2>
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<input class="mt-1 rounded text-forest-green-muted focus:ring-forest-green-muted border-outline-variant" type="checkbox">
+<div>
+<p class="text-body-sm font-body-sm font-medium text-primary">Irrigate Block B</p>
+<p class="text-caption font-caption text-warning">Due Today</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<input class="mt-1 rounded text-forest-green-muted focus:ring-forest-green-muted border-outline-variant" type="checkbox">
+<div>
+<p class="text-body-sm font-body-sm font-medium text-primary">Pesticide Application (Block C)</p>
+<p class="text-caption font-caption text-on-surface-variant">Due Tomorrow</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<input class="mt-1 rounded text-forest-green-muted focus:ring-forest-green-muted border-outline-variant" type="checkbox">
+<div>
+<p class="text-body-sm font-body-sm font-medium text-primary">Equipment Maintenance</p>
+<p class="text-caption font-caption text-on-surface-variant">Due in 3 days</p>
+</div>
+</li>
+</ul>
+<button class="mt-4 w-full py-2 border border-outline-variant rounded-lg text-label-md font-label-md text-forest-green-muted hover:bg-surface-container-low transition-colors">View All Tasks</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="bg-surface-container-lowest dark:bg-slate-900 text-forest-green-muted dark:text-primary-fixed-dim font-caption text-caption docked full-width bottom-0 z-50 lg:hidden border-t border-outline-variant dark:border-outline shadow-lg fixed bottom-0 left-0 w-full flex justify-around items-center h-16 bg-surface dark:bg-slate-900 px-4">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-3 py-1 active:bg-surface-variant rounded-xl" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-3 py-1 active:bg-surface-variant rounded-xl" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="mt-1">Prices</span>
+</a>
+<!-- Farm Tracker isn't directly in the bottom nav labels array ("Home", "Prices", "Analytics", "Forum"), 
+             but logically it falls under Analytics or Home in this constrained array. 
+             Since the JSON mandates picking the closest match for active state, and this is a specialized page, 
+             we highlight nothing or highlight Analytics if forced. Let's highlight Analytics as a proxy for farm data. -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="mt-1">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-3 py-1 active:bg-surface-variant rounded-xl" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="mt-1">Forum</span>
+</a>
+</nav>
+
+
+
+
+</body></html>

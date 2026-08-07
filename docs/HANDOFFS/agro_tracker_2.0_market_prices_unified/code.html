@@ -1,0 +1,455 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head></head><body class="bg-background text-on-surface font-body-md overflow-x-hidden"><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Market Prices | Agro-Tracker 2.0</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#545f72",
+                    "surface-bright": "#f7f9fb",
+                    "surface-container-low": "#f2f4f6",
+                    "tertiary-container": "#483200",
+                    "primary": "#1b4332",
+                    "inverse-primary": "#aacec3",
+                    "primary-fixed": "#c5eadf",
+                    "secondary-container": "#d5e0f7",
+                    "on-surface": "#191c1e",
+                    "on-error-container": "#93000a",
+                    "success": "#2D6A4F",
+                    "outline-variant": "#c1c8c4",
+                    "surface-container-high": "#e6e8ea",
+                    "on-tertiary-container": "#be9953",
+                    "danger": "#BC2F32",
+                    "gold-glint": "#F9F1E0",
+                    "surface-dim": "#d8dadc",
+                    "surface-tint": "#43655c",
+                    "tertiary-fixed-dim": "#e9c176",
+                    "gold-leaf": "#D4AF37",
+                    "tertiary": "#2d1e00",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#2b4d44",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "on-error": "#ffffff",
+                    "forest-deep": "#0D211C",
+                    "background": "#f7f9fb",
+                    "inverse-on-surface": "#eff1f3",
+                    "slate-surface": "#F1F5F9",
+                    "on-tertiary-fixed": "#261900",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#586377",
+                    "inverse-surface": "#2d3133",
+                    "surface": "#f7f9fb",
+                    "secondary-fixed": "#d8e3fa",
+                    "secondary-fixed-dim": "#bcc7dd",
+                    "forest-muted": "#2D4F46",
+                    "on-background": "#191c1e",
+                    "primary-container": "#1a3c34",
+                    "error": "#ba1a1a",
+                    "outline": "#717976",
+                    "on-primary-fixed": "#00201a",
+                    "on-primary-container": "#83a69c",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e0e3e5",
+                    "tertiary-fixed": "#ffdea5",
+                    "on-secondary-fixed": "#111c2c",
+                    "on-tertiary-fixed-variant": "#5d4201",
+                    "primary-fixed-dim": "#aacec3",
+                    "surface-container": "#eceef0",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-surface-variant": "#414846"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "component-padding": "1.25rem",
+                    "bento-gap": "1rem",
+                    "grid-margin": "2rem",
+                    "section-gap": "3rem",
+                    "grid-gutter": "1.5rem"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+          }
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-card {
+            background-color: #ffffff;
+            border: 0.5px solid #E2E8F0;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s ease-in-out;
+        }
+        .bento-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+            border-color: #cbd5e1;
+        }
+        .glass-header {
+            backdrop-filter: blur(8px);
+            background: rgba(247, 249, 251, 0.8);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+
+
+<!-- Top Navigation Anchor -->
+<header class="flex justify-between items-center px-grid-margin w-full sticky top-0 z-50 bg-surface h-16 border-b border-outline-variant shadow-sm glass-header">
+<div class="flex items-center gap-4">
+<span class="font-bold text-[28px] text-primary">Agro-Tracker</span>
+
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-label-md focus:ring-2 focus:ring-primary w-64 h-10 transition-all" placeholder="Search markets..." type="text">
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95 transition-transform">notifications</span>
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95 transition-transform">settings</span>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBtepzdWOtvgpaOqzGJEyzvBcogcDPHbP2fSMpAppV5a7pwMEldjSsT0FW17FIdK4lPR_HIhWxIll7LZJTCyZZLo5PDKoK54uCMS869JnGhkk2ll8iQuU8R3iIyiXtPCtqVFh7hZSsLE2xiVDnOH4pR49d4X0LCYxaS3vcu2riewTu2LS3YP-MOu88K147AjOz-9stB5kBghwVPHdHzqR-i2r_1sRW3xybLSCpmzUfXWWEGBvHr6f0-w">
+</div>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- Side Navigation -->
+<nav class="hidden lg:flex fixed left-0 top-16 h-[calc(100vh-4rem)] w-64 flex-col p-component-padding space-y-4 bg-surface-container-low border-r border-outline-variant z-40">
+<div class="space-y-1">
+<div class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-container-high rounded-lg cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-primary text-white font-semibold rounded-lg cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-label-md">Market Prices</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-container-high rounded-lg cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-container-high rounded-lg cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">agriculture</span>
+<span class="font-label-md text-label-md">Farm Tracker</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-container-high rounded-lg cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-md text-label-md">Forum</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-container-high rounded-lg cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-label-md">Knowledge Base</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant">
+<div class="p-4 bg-primary text-white rounded-xl mb-4 relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-label-sm font-bold opacity-80 mb-1">PRO FEATURES</p>
+<p class="text-body-md font-semibold leading-tight mb-3">Unlock Global Export Pricing</p>
+<button class="bg-gold-leaf text-forest-deep px-3 py-1.5 rounded-lg text-label-sm font-bold hover:bg-gold-glint transition-colors">Upgrade to Pro</button>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-6xl">stars</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-container-high rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-container-high rounded-lg cursor-pointer">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 p-grid-margin w-full">
+<!-- Contextual Navigation Tabs -->
+<div class="flex flex-wrap items-center gap-2 mb-8 border-b border-outline-variant pb-1">
+<button class="px-6 py-2.5 rounded-t-xl bg-primary text-white font-label-md transition-all">White Maize</button>
+<button class="px-6 py-2.5 rounded-t-xl text-on-surface-variant hover:bg-surface-container-high font-label-md transition-all">Arabica Coffee</button>
+<button class="px-6 py-2.5 rounded-t-xl text-on-surface-variant hover:bg-surface-container-high font-label-md transition-all">KTDA Tea</button>
+<button class="px-6 py-2.5 rounded-t-xl text-on-surface-variant hover:bg-surface-container-high font-label-md transition-all">Grains</button>
+<button class="px-6 py-2.5 rounded-t-xl text-on-surface-variant hover:bg-surface-container-high font-label-md transition-all">Fertilizers</button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-bento-gap">
+<!-- Main Trend Chart (Bento: 8x2) -->
+<div class="md:col-span-8 md:row-span-2 bento-card p-6 flex flex-col p-8">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-label-sm font-label-sm text-secondary uppercase tracking-widest">Commodity Analysis</span>
+<h2 class="text-headline-md font-headline-md text-primary">White Maize Price Trend</h2>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-high rounded-full text-label-sm font-semibold cursor-pointer">1W</span>
+<span class="px-3 py-1 bg-primary text-white rounded-full text-label-sm font-semibold shadow-md cursor-pointer">1M</span>
+<span class="px-3 py-1 bg-surface-container-high rounded-full text-label-sm font-semibold cursor-pointer">1Y</span>
+</div>
+</div>
+<div class="flex-1 relative min-h-[300px] w-full mt-4 group">
+<!-- Simulated Chart Grid -->
+<div class="absolute inset-0 flex flex-col justify-between py-2">
+<div class="w-full border-t border-slate-200 border-dashed"></div>
+<div class="w-full border-t border-slate-200 border-dashed"></div>
+<div class="w-full border-t border-slate-200 border-dashed"></div>
+<div class="w-full border-t border-slate-200 border-dashed"></div>
+</div>
+<!-- Chart Line SVG -->
+<svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 100">
+<path d="M0,80 Q50,75 80,60 T150,55 T200,40 T280,30 T350,45 T400,20" fill="none" stroke="#2D6A4F" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M0,80 Q50,75 80,60 T150,55 T200,40 T280,30 T350,45 T400,20 L400,100 L0,100 Z" fill="url(#chartGradient)" opacity="0.1"></path>
+<defs>
+<linearGradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2D6A4F"></stop>
+<stop offset="100%" stop-color="transparent"></stop>
+</linearGradient>
+</defs>
+</svg>
+<!-- Tooltip Placeholder -->
+<div class="absolute left-[70%] top-[30%] -translate-x-1/2 -translate-y-full opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="bg-primary text-white p-2 rounded-lg shadow-xl text-center">
+<p class="text-caption font-bold">KSH 4,850</p>
+<p class="text-[10px] opacity-70">Oct 24, 2023</p>
+</div>
+<div class="w-0.5 h-12 bg-primary mx-auto"></div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-6 pt-4 border-t border-outline-variant">
+<div class="flex gap-8">
+<div>
+<p class="text-caption text-on-surface-variant">Avg. Price</p>
+<p class="text-body-md font-bold text-primary">KSH 4,620</p>
+</div>
+<div>
+<p class="text-caption text-on-surface-variant">Market Vol.</p>
+<p class="text-body-md font-bold text-primary">1.2M Tons</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-success font-bold">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+<span class="text-label-md">+4.8% vs last month</span>
+</div>
+</div>
+</div>
+<!-- AI Expert Insights (Bento: 4x1) -->
+<div class="md:col-span-4 bento-card p-6 bg-gradient-to-br from-forest-deep to-primary text-white flex flex-col justify-between overflow-hidden relative">
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full border-2 border-gold-leaf overflow-hidden">
+<img alt="Expert portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx1WV9sSew6kKVSIC2JsKSOwxX_lCAm50wwvwwh39mSWMi_zNKlHFPgm-XjyffxgoEBa1FhXG34MQeefTVWkX8RyArreNobz-iDzsc3gWhamaP39XAefjKexI5S-1AqW5LK0I83ZEvyUFSaX0LzPBsyAAkt9YbPAAf6BJ8STPhfqNI-DrckScfDwri39EuRSqhvF9D4LL0OIbRmFdw2VRMe3FJtmWDEqpI1fYQcNdShC_prO5c4p_KZg">
+</div>
+<div>
+<h3 class="font-bold text-body-md leading-none">Dr. Kibaki</h3>
+<p class="text-[11px] text-gold-glint font-medium opacity-80">AgroAI Chief Economist</p>
+</div>
+</div>
+<p class="text-body-md leading-relaxed italic mb-4">
+                            "The delayed short rains in the Rift Valley are squeezing local supplies. Expect a 12% price hike in White Maize by mid-November as milling demand peaks."
+                        </p>
+</div>
+<div class="mt-auto relative z-10">
+<button class="w-full py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-label-sm font-semibold transition-all">Read Full Report</button>
+</div>
+<!-- Background Decoration -->
+<span class="material-symbols-outlined absolute -right-6 top-10 text-[180px] opacity-[0.03] rotate-12 pointer-events-none">psychology</span>
+</div>
+<!-- Forecast Confidence (Bento: 4x1) -->
+<div class="md:col-span-4 bento-card p-6 flex flex-col justify-center items-center text-center">
+<div class="relative w-32 h-32 mb-4">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-success transition-all duration-1000" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="21" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-md font-bold text-primary">94.2%</span>
+<span class="text-[10px] text-secondary font-bold">ACCURACY</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-1">Forecast Confidence</h3>
+<p class="text-caption text-on-surface-variant mb-4">Real-time satellite &amp; sensor fusion data</p>
+<div class="flex items-center gap-2 px-3 py-1 bg-success/10 text-success rounded-full">
+<div class="w-2 h-2 rounded-full bg-success animate-pulse"></div>
+<span class="text-[11px] font-bold">LIVE SYNC: 12S AGO</span>
+</div>
+</div>
+<!-- Market Table (Bento: 12x2) -->
+<div class="md:col-span-12 bento-card overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-bright px-8">
+<h2 class="text-headline-md font-headline-md text-primary">Regional Market Comparison</h2>
+<button class="flex items-center gap-2 text-primary font-bold hover:underline text-label-md">
+<span class="material-symbols-outlined">download</span> Export CSV
+                        </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-secondary font-label-sm uppercase tracking-wider text-[11px]">
+<th class="px-6 py-4">Market Location</th>
+<th class="px-6 py-4">Current Price (KSH/90Kg)</th>
+<th class="px-6 py-4">24H Change</th>
+<th class="px-6 py-4">Volume (Units)</th>
+<th class="px-6 py-4">Trend (Sparkline)</th>
+<th class="px-6 py-4">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Nairobi Row -->
+<tr class="hover:bg-slate-surface transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</div>
+<div>
+<p class="font-bold text-primary">Nairobi Central</p>
+<p class="text-caption text-secondary">Wakulima Market</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-bold text-primary">4,850.00</td>
+<td class="px-6 py-5 text-success font-bold">+1.2%</td>
+<td class="px-6 py-5 font-medium">12,450</td>
+<td class="px-6 py-5">
+<svg class="h-6 w-24 overflow-visible">
+<polyline fill="none" points="0,15 10,12 20,18 30,10 40,8 50,14 60,10 70,12 80,4 90,6" stroke="#2D6A4F" stroke-linecap="round" stroke-width="2"></polyline>
+</svg>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-success/10 text-success rounded-full text-label-sm font-bold">Stable</span>
+</td>
+</tr>
+<!-- Mombasa Row -->
+<tr class="hover:bg-slate-surface transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+</div>
+<div>
+<p class="font-bold text-primary">Mombasa Port</p>
+<p class="text-caption text-secondary">Coast Region Hub</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-bold text-primary">4,920.00</td>
+<td class="px-6 py-5 text-danger font-bold">-0.5%</td>
+<td class="px-6 py-5 font-medium">8,120</td>
+<td class="px-6 py-5">
+<svg class="h-6 w-24 overflow-visible">
+<polyline fill="none" points="0,6 10,8 20,5 30,12 40,15 50,12 60,18 70,20 80,18 90,22" stroke="#BC2F32" stroke-linecap="round" stroke-width="2"></polyline>
+</svg>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-danger/10 text-danger rounded-full text-label-sm font-bold">Volatile</span>
+</td>
+</tr>
+<!-- Eldoret Row -->
+<tr class="hover:bg-slate-surface transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">agriculture</span>
+</div>
+<div>
+<p class="font-bold text-primary">Eldoret Hub</p>
+<p class="text-caption text-secondary">Breadbasket Depot</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-bold text-primary">4,400.00</td>
+<td class="px-6 py-5 text-success font-bold">+3.8%</td>
+<td class="px-6 py-5 font-medium">42,000</td>
+<td class="px-6 py-5">
+<svg class="h-6 w-24 overflow-visible">
+<polyline fill="none" points="0,20 10,22 20,18 30,15 40,12 50,10 60,8 70,6 80,4 90,2" stroke="#2D6A4F" stroke-linecap="round" stroke-width="2"></polyline>
+</svg>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-success/10 text-success rounded-full text-label-sm font-bold">Rising</span>
+</td>
+</tr>
+<!-- Kisumu Row -->
+<tr class="hover:bg-slate-surface transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">waves</span>
+</div>
+<div>
+<p class="font-bold text-primary">Kisumu Market</p>
+<p class="text-caption text-secondary">Lake Region Terminal</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 font-bold text-primary">4,780.00</td>
+<td class="px-6 py-5 text-secondary font-bold">0.0%</td>
+<td class="px-6 py-5 font-medium">6,400</td>
+<td class="px-6 py-5">
+<svg class="h-6 w-24 overflow-visible">
+<polyline fill="none" points="0,12 10,12 20,13 30,12 40,11 50,12 60,12 70,12 80,13 90,12" stroke="#545f72" stroke-linecap="round" stroke-width="2"></polyline>
+</svg>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-label-sm font-bold">Neutral</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const accuracyVal = 94.2;
+            const accuracyElem = document.querySelector('.text-headline-md.font-bold.text-primary');
+            let current = 0;
+            const interval = setInterval(() => {
+                if (current >= accuracyVal) {
+                    clearInterval(interval);
+                    accuracyElem.textContent = accuracyVal + '%';
+                } else {
+                    current += 1.5;
+                    accuracyElem.textContent = current.toFixed(1) + '%';
+                }
+            }, 30);
+        });
+    </script>
+
+
+
+
+</body></html>

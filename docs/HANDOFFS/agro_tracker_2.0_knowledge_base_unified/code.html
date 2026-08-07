@@ -1,0 +1,420 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Agro-Tracker 2.0 | Knowledge Base</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .premium-shimmer {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .premium-shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 4s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#0b1c30",
+                      "surface-container-highest": "#d3e4fe",
+                      "primary-fixed": "#c1ecd4",
+                      "primary-container": "#1b4332",
+                      "warning": "#F59E0B",
+                      "inverse-on-surface": "#eaf1ff",
+                      "tertiary": "#382100",
+                      "error": "#EF4444",
+                      "slate-50": "#F8FAFC",
+                      "info": "#3B82F6",
+                      "on-error-container": "#93000a",
+                      "inverse-surface": "#213145",
+                      "surface-container-high": "#dce9ff",
+                      "primary-fixed-dim": "#a5d0b9",
+                      "surface-variant": "#d3e4fe",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "tertiary-fixed": "#ffddb8",
+                      "on-background": "#0b1c30",
+                      "on-secondary-container": "#76340e",
+                      "premium-gold-gradient": "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#f8f9ff",
+                      "surface": "#f8f9ff",
+                      "secondary-fixed-dim": "#ffb693",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#76330d",
+                      "secondary-container": "#fd9e70",
+                      "on-secondary-fixed": "#351000",
+                      "surface-container-low": "#eff4ff",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-container": "#e79400",
+                      "on-surface-variant": "#414844",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "outline": "#717973",
+                      "on-primary": "#ffffff",
+                      "earth-brown-light": "#A16207",
+                      "background": "#f8f9ff",
+                      "surface-tint": "#3f6653",
+                      "surface-dim": "#cbdbf5",
+                      "tertiary-container": "#563400",
+                      "surface-container-lowest": "#ffffff",
+                      "forest-green-muted": "#2D6A4F",
+                      "slate-900": "#0F172A",
+                      "on-primary-container": "#86af99",
+                      "on-tertiary-fixed": "#2a1700",
+                      "on-primary-fixed": "#002114",
+                      "inverse-primary": "#a5d0b9",
+                      "surface-container": "#e5eeff",
+                      "primary": "#1b4332",
+                      "success": "#10B981",
+                      "secondary": "#944a23",
+                      "secondary-fixed": "#ffdbcc",
+                      "outline-variant": "#c1c8c2",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#274e3d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "16px",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "gutter": "24px",
+                      "max-width": "1440px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "2xl": "48px",
+                      "margin-mobile": "16px",
+                      "xs": "4px",
+                      "margin-desktop": "32px",
+                      "unit": "4px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "h2": ["Inter"],
+                      "h1": ["Inter"],
+                      "h1-mobile": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "caption": ["Inter"],
+                      "h3": ["Inter"],
+                      "h2-mobile": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "h2": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "h1-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "caption": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "h3": ["28px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "h2-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-on-surface">
+<div class="flex min-h-screen">
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden lg:flex flex-col h-screen w-64 border-r border-outline-variant bg-surface dark:bg-slate-900 py-lg px-md sticky top-0">
+<div class="mb-xl px-sm">
+<h1 class="font-h3 text-h3 font-bold text-forest-green-muted">Agro-Tracker</h1>
+<p class="font-caption text-on-surface-variant">Agricultural Intelligence</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-lg text-body-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-body-lg text-body-lg">Market Prices</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-lg text-body-lg">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="agriculture">agriculture</span>
+<span class="font-body-lg text-body-lg">Farm Tracker</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-body-lg text-body-lg">Forum</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-white font-bold bg-primary rounded-lg" href="#" style="background-color: rgb(27, 67, 50); color: rgb(255, 255, 255);">
+<span class="material-symbols-outlined" data-icon="book" style="font-variation-settings: 'FILL' 1;">book</span>
+<span class="font-body-lg text-body-lg">Knowledge Base</span>
+</a>
+</nav>
+<div class="mt-auto">
+<button class="w-full premium-shimmer text-white font-label-md text-label-md py-3 rounded-xl shadow-sm hover:opacity-90 transition-all">
+                    Upgrade to Premium
+                </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-background relative pb-20 lg:pb-0">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-margin-mobile lg:px-margin-desktop h-16 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-4 flex-1">
+<div class="lg:hidden font-h3-mobile text-h3-mobile font-bold text-primary">Agro-Tracker</div>
+<div class="hidden lg:flex items-center bg-surface-container-low border border-outline-variant rounded-full px-4 py-1.5 w-full max-w-md gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full outline-none" placeholder="Search knowledge base..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxlR0fe7KnpFj6Q4yS-U1vOsoU1DusUArFJlCtqjGXgaoLBsxemBHYkORFrZHK5EnvvxD88ILrvRZuz8X_23vpu-9-gdfvSq85g5pyp6P2KWmtmu4gK3_WL3dcjpgW9xM_ksB2FxQ7cfaL3LzeLD3iIioqa8F7NvGQXm0p3NKdWF-ctIvExdbudb6Gd9zFXgWE6gj-H_ORdJbNfMPP-y1CL2DQ-blPBhY133MRW0cUn9dzkH61vY3oMQ">
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative px-margin-mobile lg:px-margin-desktop pt-12 pb-24 overflow-hidden">
+<div class="max-w-4xl mx-auto text-center relative z-10">
+<h2 class="font-h1-mobile lg:font-h1 text-h1-mobile lg:text-h1 text-primary mb-md">Agricultural Intelligence Library</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-2xl mx-auto">Access the world's most advanced repository of crop science, market analytics, and sustainable farming methodologies.</p>
+<div class="flex flex-col sm:flex-row gap-gutter bg-white p-2 rounded-2xl shadow-xl border border-outline-variant lg:hidden">
+<div class="flex items-center flex-1 px-4 py-3 gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="w-full border-none focus:ring-0 font-body-lg text-body-lg outline-none" placeholder="Search for research papers, guides..." type="text">
+</div>
+<button class="bg-primary text-white px-8 py-3 rounded-xl font-label-md text-label-md hover:opacity-90 transition-all">Search</button>
+</div>
+<div class="hidden lg:flex items-center bg-white p-2 rounded-2xl shadow-xl border border-outline-variant">
+<div class="flex items-center flex-1 px-4 gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="w-full border-none focus:ring-0 font-body-lg text-body-lg outline-none py-4" placeholder="Search for research papers, market trends, or pest management guides..." type="text">
+</div>
+<div class="w-px h-8 bg-outline-variant"></div>
+<button class="flex items-center gap-2 px-6 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+<span class="font-label-md">Filters</span>
+</button>
+<button class="bg-primary text-on-primary px-10 py-4 rounded-xl font-label-md text-label-md hover:scale-[1.02] active:scale-[0.98] transition-all">Search Library</button>
+</div>
+</div>
+</section>
+<!-- Browse by Subject -->
+<section class="px-margin-mobile lg:px-margin-desktop py-xl">
+<div class="flex items-end justify-between mb-lg">
+<div>
+<h3 class="font-h3 text-h3 text-primary">Browse by Subject</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Expert-curated agricultural categories</p>
+</div>
+<a class="text-primary font-label-md hover:underline" href="#">View all categories</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-gutter">
+<!-- Category Card 1 -->
+<div class="group bg-white p-lg rounded-xl border border-outline-variant hover:border-primary hover:shadow-md transition-all cursor-pointer">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-md group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+</div>
+<h4 class="font-label-md text-label-md font-bold mb-xs">Soil Health</h4>
+<p class="font-caption text-caption text-on-surface-variant">Regenerative practices, nutrient management, and soil testing.</p>
+</div>
+<!-- Category Card 2 -->
+<div class="group bg-white p-lg rounded-xl border border-outline-variant hover:border-primary hover:shadow-md transition-all cursor-pointer">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-md group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="bug_report">bug_report</span>
+</div>
+<h4 class="font-label-md text-label-md font-bold mb-xs">Pest Control</h4>
+<p class="font-caption text-caption text-on-surface-variant">Integrated pest management and biological solutions.</p>
+</div>
+<!-- Category Card 3 -->
+<div class="group bg-white p-lg rounded-xl border border-outline-variant hover:border-primary hover:shadow-md transition-all cursor-pointer">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-md group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+</div>
+<h4 class="font-label-md text-label-md font-bold mb-xs">Market Intelligence</h4>
+<p class="font-caption text-caption text-on-surface-variant">Commodity forecasting and global supply chain insights.</p>
+</div>
+<!-- Category Card 4 -->
+<div class="group bg-white p-lg rounded-xl border border-outline-variant hover:border-primary hover:shadow-md transition-all cursor-pointer">
+<div class="w-12 h-12 bg-surface-container-low rounded-xl flex items-center justify-center mb-md group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+</div>
+<h4 class="font-label-md text-label-md font-bold mb-xs">Water Management</h4>
+<p class="font-caption text-caption text-on-surface-variant">Precision irrigation and sustainable water sourcing.</p>
+</div>
+</div>
+</section>
+<!-- Featured Research Section (Bento Style) -->
+<section class="px-margin-mobile lg:px-margin-desktop py-2xl bg-surface-container-low/30">
+<div class="mb-lg">
+<h3 class="font-h3 text-h3 text-primary">Featured Research</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Proprietary insights and the latest peer-reviewed studies.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Featured Large Card -->
+<div class="lg:col-span-2 group bg-white rounded-xl border border-outline-variant overflow-hidden hover:shadow-xl transition-all relative">
+<div class="absolute top-4 right-4 z-10">
+<span class="premium-shimmer px-3 py-1.5 rounded-full text-white text-[10px] font-bold tracking-wider uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+                                Premium
+                            </span>
+</div>
+<div class="flex flex-col md:flex-row h-full">
+<div class="md:w-1/2 relative min-h-[240px]">
+<img alt="Vertical Farming" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZLjMYQskKcRodH4qyfMFhKRZQJ2rEQihjYnpr7CYn_AUDti9jhjH7IiFHIfV0Ya4i2JKdqDho_lVAB52qDKDBmHzBv2qBxqOykGWvqnp3pNbxWkqHm1nzMKtUhAo2XoNT6I2_XjlDHk_-1hPd1FQYazGjNf1z0G4EnsPAsOY1cIhAqC09RdBBvWnip94JDrT3AuQ_gSe032fpAy5z5amXbi5o9ndqtDelHnIxJeZTXrQapmf9Ax8YaQ">
+</div>
+<div class="md:w-1/2 p-lg flex flex-col justify-between">
+<div>
+<div class="flex gap-2 mb-md">
+<span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded text-[10px] font-bold uppercase">Report</span>
+<span class="text-on-surface-variant text-[10px] font-bold uppercase">12 min read</span>
+</div>
+<h4 class="font-h2-mobile lg:font-h3 text-h2-mobile lg:text-h3 text-primary mb-md group-hover:text-forest-green-muted transition-colors">Vertical Farming: 2024 Efficiency Benchmark</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">An exhaustive analysis of energy consumption and yield optimization in climate-controlled environments. Discover how AI-driven lighting reduces costs by 40%.</p>
+</div>
+<div class="mt-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Dr. Elena Rostova" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGwA5MrEn_WTWyEDKNtNfnJ0v0u8aTGyOPBPim2DUA99fRiMWTZ2A-Gz0ABVf_yArj0tFao7q_m4noqc9YN31-I4mRuP9v83hFNTioWJMN5_HqSb_oAidzKKdDw_K9a0NkcXAcEB8sxjxyjv0PHD-pe-7_DCYkhPoFzq9Tn4ztk9GVfMzzU_da81iiaKND4dm5030GcCTQyqV4QEKcx0u5E8zeXGiWGsAtR8aIFOp2-x3_bqKzQLeBpw">
+</div>
+<span class="font-caption text-caption font-bold">Dr. Elena Rostova</span>
+</div>
+<button class="material-symbols-outlined text-primary hover:scale-110 transition-transform" data-icon="arrow_forward">arrow_forward</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Featured -->
+<div class="space-y-gutter">
+<article class="bg-white p-lg rounded-xl border border-outline-variant hover:shadow-lg transition-all group cursor-pointer">
+<div class="flex gap-2 mb-md">
+<span class="bg-surface-container-highest text-primary px-2 py-0.5 rounded text-[10px] font-bold uppercase">Forecasting</span>
+</div>
+<h4 class="font-label-md text-label-md font-bold text-primary mb-sm group-hover:text-forest-green-muted transition-colors">Wheat Price Volatility in Q3</h4>
+<p class="font-caption text-caption text-on-surface-variant line-clamp-2">How geopolitical shifts are impacting global wheat logistics and price ceilings.</p>
+<div class="mt-md pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="font-caption text-[11px] text-outline">Aug 24, 2024</span>
+<span class="material-symbols-outlined text-outline" data-icon="bookmark">bookmark</span>
+</div>
+</article>
+<article class="bg-white p-lg rounded-xl border border-outline-variant hover:shadow-lg transition-all group cursor-pointer">
+<div class="flex gap-2 mb-md">
+<span class="bg-surface-container-highest text-primary px-2 py-0.5 rounded text-[10px] font-bold uppercase">Technology</span>
+</div>
+<h4 class="font-label-md text-label-md font-bold text-primary mb-sm group-hover:text-forest-green-muted transition-colors">Drone Spraying Optimization</h4>
+<p class="font-caption text-caption text-on-surface-variant line-clamp-2">Reducing chemical runoff through precision drone-based delivery systems.</p>
+<div class="mt-md pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="font-caption text-[11px] text-outline">Aug 22, 2024</span>
+<span class="material-symbols-outlined text-outline" data-icon="bookmark">bookmark</span>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Subscription Prompt -->
+<section class="px-margin-mobile lg:px-margin-desktop py-2xl">
+<div class="bg-primary rounded-2xl p-xl lg:p-2xl text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32"></div>
+<div class="absolute bottom-0 left-0 w-32 h-32 bg-white/5 rounded-full -ml-16 -mb-16"></div>
+<div class="relative z-10">
+<span class="premium-shimmer px-4 py-1 rounded-full text-white text-[12px] font-bold tracking-widest uppercase mb-lg inline-block">Pro Access</span>
+<h2 class="font-h2 text-h2 text-white mb-md">Unlock the full intelligence suite.</h2>
+<p class="font-body-lg text-body-lg text-primary-fixed mb-xl max-w-xl mx-auto">Get unlimited access to premium reports, satellite integration data, and real-time market signals.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-md">
+<button class="bg-white text-primary px-10 py-4 rounded-xl font-label-md text-label-md font-bold hover:bg-slate-100 transition-all">Go Premium</button>
+<button class="border border-white/30 text-white px-10 py-4 rounded-xl font-label-md text-label-md font-bold hover:bg-white/10 transition-all">Compare Plans</button>
+</div>
+</div>
+</div>
+</section>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 lg:hidden flex justify-around items-center px-4 py-2 bg-surface border-t border-outline-variant shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-caption text-caption">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-caption text-caption">Prices</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined" data-icon="agriculture">agriculture</span>
+<span class="font-caption text-caption">Farm</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="book" style="font-variation-settings: 'FILL' 1;">book</span>
+<span class="font-caption text-caption">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-caption text-caption">Profile</span>
+</a>
+</nav>
+</main>
+</div>
+<script>
+        // Micro-interactions for hovering and active states
+        document.querySelectorAll('.group').forEach(item => {
+            item.addEventListener('mousedown', () => {
+                item.style.transform = 'scale(0.98)';
+            });
+            item.addEventListener('mouseup', () => {
+                item.style.transform = 'scale(1)';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'scale(1)';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        if(searchInput) {
+            searchInput.addEventListener('focus', () => {
+                const parent = searchInput.closest('div');
+                if(parent) parent.classList.add('ring-2', 'ring-primary/20');
+            });
+            searchInput.addEventListener('blur', () => {
+                const parent = searchInput.closest('div');
+                if(parent) parent.classList.remove('ring-2', 'ring-primary/20');
+            });
+        }
+    </script>
+
+
+
+
+</body></html>

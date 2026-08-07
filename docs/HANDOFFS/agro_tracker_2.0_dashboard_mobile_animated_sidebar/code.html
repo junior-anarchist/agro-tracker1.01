@@ -1,0 +1,424 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Agro-Tracker - Mobile Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-fixed-variant": "#76330d",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "success": "#10B981",
+                        "error-container": "#ffdad6",
+                        "forest-green-muted": "#2D6A4F",
+                        "surface-tint": "#3f6653",
+                        "outline-variant": "#c1c8c2",
+                        "on-tertiary-container": "#e79400",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-fixed-dim": "#ffb693",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "slate-900": "#0F172A",
+                        "tertiary-container": "#563400",
+                        "on-secondary-fixed": "#351000",
+                        "on-surface": "#0b1c30",
+                        "primary-container": "#1b4332",
+                        "inverse-surface": "#213145",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#86af99",
+                        "secondary-fixed": "#ffdbcc",
+                        "primary-fixed": "#c1ecd4",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface": "#f8f9ff",
+                        "premium-gold-gradient": "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)",
+                        "earth-brown-light": "#A16207",
+                        "surface-container-low": "#eff4ff",
+                        "background": "#f8f9ff",
+                        "tertiary": "#382100",
+                        "secondary-container": "#fd9e70",
+                        "on-primary-fixed": "#002114",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface-container": "#e5eeff",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#a5d0b9",
+                        "primary": "#012d1d",
+                        "on-surface-variant": "#414844",
+                        "surface-dim": "#cbdbf5",
+                        "outline": "#717973",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "slate-50": "#F8FAFC",
+                        "secondary": "#944a23",
+                        "on-error": "#ffffff",
+                        "warning": "#F59E0B",
+                        "on-secondary-container": "#76340e",
+                        "tertiary-fixed": "#ffddb8",
+                        "info": "#3B82F6",
+                        "error": "#EF4444",
+                        "on-tertiary-fixed": "#2a1700"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "margin-desktop": "32px",
+                        "max-width": "1440px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "h1-mobile": ["Inter"],
+                        "caption": ["Inter"],
+                        "h2": ["Inter"],
+                        "h2-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h3": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "h2": ["36px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "h2-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h1": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "h3": ["28px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            #sidebar {
+                transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            #sidebar-backdrop {
+                transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1), visibility 300ms;
+            }
+            .sidebar-link {
+                opacity: 0;
+                transform: translateX(-20px);
+                transition: opacity 300ms ease-out, transform 300ms ease-out;
+            }
+            .sidebar-open .sidebar-link {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            #sidebar {
+                transition: none;
+            }
+            #sidebar-backdrop {
+                transition: none;
+            }
+            .sidebar-link {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-sm min-h-screen pb-20 md:pb-0 md:pl-64 flex flex-col">
+<div aria-hidden="true" class="fixed inset-0 bg-on-background/50 backdrop-blur-sm z-40 opacity-0 invisible transition-opacity" id="sidebar-backdrop"></div>
+<!-- Top Navigation (Mobile) -->
+<header class="flex justify-between items-center w-full px-margin-mobile py-sm bg-surface/80 backdrop-blur-md sticky top-0 z-40 md:hidden"><button aria-label="Open menu" class="text-on-surface-variant hover:bg-surface-container-highest rounded-full transition-all p-2 md:hidden" id="menu-btn"><span class="material-symbols-outlined">menu</span></button>
+<h2 class="font-bold text-h2-mobile text-primary-container">Agro-Tracker</h2>
+<div class="flex gap-4 items-center">
+<button class="text-on-surface-variant hover:bg-surface-container-highest rounded-full transition-all p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-highest rounded-full transition-all p-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Sidebar (Desktop & Mobile Drawer) -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-50 flex flex-col bg-surface-container-lowest border-r border-outline-variant py-lg px-md md:translate-x-0 -translate-x-full transition-all" id="sidebar">
+<div class="mb-8 px-4 flex items-center justify-between"><div class="flex items-center gap-3"><h1 class="font-h3 text-h3 text-forest-green-muted leading-tight">Agro-Tracker</h1></div><button aria-label="Close menu" class="text-on-surface-variant hover:bg-surface-container-highest rounded-full p-2 md:hidden transition-colors relative" id="close-btn"><span class="material-symbols-outlined">close</span></button></div>
+<nav class="flex-1 space-y-1" id="sidebar-nav">
+<a class="sidebar-link flex items-center gap-3 px-4 py-3 text-forest-green-muted font-bold border-r-4 border-forest-green-muted hover:bg-surface-container-low transition-colors duration-200" href="#" style="transition-delay: 50ms;">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+<a class="sidebar-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-forest-green-muted hover:bg-surface-container-low transition-colors duration-200" href="#" style="transition-delay: 100ms;">
+<span class="material-symbols-outlined">payments</span>
+<span class="">Market Prices</span>
+</a>
+<a class="sidebar-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-forest-green-muted hover:bg-surface-container-low transition-colors duration-200" href="#" style="transition-delay: 150ms;">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="">Analytics</span>
+</a>
+<a class="sidebar-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-forest-green-muted hover:bg-surface-container-low transition-colors duration-200" href="#" style="transition-delay: 200ms;">
+<span class="material-symbols-outlined">agriculture</span>
+<span class="">Farm Tracker</span>
+</a>
+<a class="sidebar-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-forest-green-muted hover:bg-surface-container-low transition-colors duration-200" href="#" style="transition-delay: 250ms;">
+<span class="material-symbols-outlined">forum</span>
+<span class="">Forum</span>
+</a>
+<a class="sidebar-link flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-forest-green-muted hover:bg-surface-container-low transition-colors duration-200" href="#" style="transition-delay: 300ms;">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="">Knowledge Base</span>
+</a>
+</nav>
+<div class="mt-auto space-y-4">
+<button class="w-full bg-forest-green-muted text-on-primary py-2 px-4 rounded-lg font-label-md text-label-md hover:bg-primary transition-colors">Upgrade to Premium</button>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-forest-green-muted hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-forest-green-muted hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop py-lg space-y-6">
+<!-- Hero Section -->
+<section class="mb-6">
+<h1 class="font-h1-mobile text-h1-mobile text-forest-green-muted mb-2">Jambo, Farmer!</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Kenyan market summary: Maize prices are up 2% this week, while Tea remains stable. Rain expected in Rift Valley.</p>
+</section>
+<!-- Key Stats (Swipeable Cards) -->
+<section class="overflow-x-auto no-scrollbar pb-4 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<div class="flex gap-4 w-max">
+<!-- Maize Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 w-48 shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Maize (90kg)</span>
+<span class="material-symbols-outlined text-success text-sm">trending_up</span>
+</div>
+<div class="font-h3 text-h3 text-on-background">KES 4,200</div>
+<div class="font-caption text-caption text-success">+2.4% vs last week</div>
+</div>
+<!-- Coffee Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 w-48 shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Coffee (50kg)</span>
+<span class="material-symbols-outlined text-error text-sm">trending_down</span>
+</div>
+<div class="font-h3 text-h3 text-on-background">KES 18,500</div>
+<div class="font-caption text-caption text-error">-1.2% vs last week</div>
+</div>
+<!-- Tea Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 w-48 shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Tea (kg)</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">horizontal_rule</span>
+</div>
+<div class="font-h3 text-h3 text-on-background">KES 320</div>
+<div class="font-caption text-caption text-on-surface-variant">Stable</div>
+</div>
+</div>
+</section>
+<!-- Chart Section -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-label-md text-label-md text-on-surface-variant">Maize Price Trends (30 Days)</h3>
+<button class="text-forest-green-muted font-label-md text-label-md">Details</button>
+</div>
+<div class="h-48 w-full relative">
+<canvas height="218" id="priceChart" style="display: block; box-sizing: border-box; height: 192px; width: 324.6px;" width="370"></canvas>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="grid grid-cols-2 gap-4">
+<button class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-forest-green-muted text-2xl">add_circle</span>
+<span class="font-label-md text-label-md text-on-background">Log Harvest</span>
+</button>
+<button class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-forest-green-muted text-2xl">forum</span>
+<span class="font-label-md text-label-md text-on-background">Ask Expert</span>
+</button>
+<button class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-forest-green-muted text-2xl">water_drop</span>
+<span class="font-label-md text-label-md text-on-background">Weather Forecast</span>
+</button>
+<button class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-forest-green-muted text-2xl">local_shipping</span>
+<span class="font-label-md text-label-md text-on-background">Transport Rates</span>
+</button>
+</section>
+<!-- Recent Alerts -->
+<section>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-4">Recent Alerts</h3>
+<div class="space-y-3">
+<div class="flex gap-3 bg-surface-container-lowest border border-outline-variant rounded-lg p-3">
+<span class="material-symbols-outlined text-warning mt-0.5">warning</span>
+<div>
+<p class="font-label-md text-label-md text-on-background">Frost Warning - Central Highlands</p>
+<p class="font-caption text-caption text-on-surface-variant">Expected temp drop tonight. Protect vulnerable crops.</p>
+</div>
+</div>
+<div class="flex gap-3 bg-surface-container-lowest border border-outline-variant rounded-lg p-3">
+<span class="material-symbols-outlined text-info mt-0.5">info</span>
+<div>
+<p class="font-label-md text-label-md text-on-background">Subsidized Fertilizer Available</p>
+<p class="font-caption text-caption text-on-surface-variant">NCPB depots restocked. Present ID to claim.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 bg-surface px-4 border-t border-outline-variant z-40 md:hidden shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-caption text-caption">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 active:bg-surface-variant rounded-xl transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">trending_up</span>
+<span class="font-caption text-caption">Prices</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 active:bg-surface-variant rounded-xl transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">insights</span>
+<span class="font-caption text-caption">Analytics</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 active:bg-surface-variant rounded-xl transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">groups</span>
+<span class="font-caption text-caption">Forum</span>
+</button>
+</nav>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            const menuBtn = document.getElementById('menu-btn');
+            const closeBtn = document.getElementById('close-btn');
+
+            function openSidebar() {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0', 'sidebar-open');
+                backdrop.classList.remove('opacity-0', 'invisible');
+                backdrop.classList.add('opacity-100', 'visible');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeSidebar() {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0', 'sidebar-open');
+                backdrop.classList.add('opacity-0', 'invisible');
+                backdrop.classList.remove('opacity-100', 'visible');
+                document.body.style.overflow = '';
+            }
+
+            menuBtn.addEventListener('click', openSidebar);
+            closeBtn.addEventListener('click', closeSidebar);
+            backdrop.addEventListener('click', closeSidebar);
+        });
+
+        // Simple Chart.js implementation for the price trend
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('priceChart').getContext('2d');
+            const primaryColor = '#2D6A4F'; // forest-green-muted
+            const surfaceContainerHigh = '#dce9ff';
+
+            const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+            gradient.addColorStop(0, 'rgba(45, 106, 79, 0.2)');
+            gradient.addColorStop(1, 'rgba(45, 106, 79, 0)');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['W1', 'W2', 'W3', 'W4'],
+                    datasets: [{
+                        label: 'Maize Price',
+                        data: [4000, 4050, 4100, 4200],
+                        borderColor: primaryColor,
+                        backgroundColor: gradient,
+                        borderWidth: 2,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: primaryColor,
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0F172A',
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            padding: 8,
+                            cornerRadius: 4,
+                            displayColors: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            display: false, // Clean minimal look
+                            min: 3900
+                        },
+                        x: {
+                            grid: { display: false },
+                            border: { display: false },
+                            ticks: {
+                                color: '#717973',
+                                font: {
+                                    family: 'Inter',
+                                    size: 12
+                                }
+                            }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index',
+                    },
+                }
+            });
+        });
+    </script>
+
+
+</body></html>

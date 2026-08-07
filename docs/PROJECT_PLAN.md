@@ -5,7 +5,7 @@
 - **Default Branch:** main
 - **Repository URL:** https://github.com/junior-anarchist/agro-tracker.git
 - **Current Version:** 0.1.0
-- **Status:** MVP Complete
+- **Status:** In Development — Backend APIs Complete, Frontend Pending
 
 ---
 
@@ -90,41 +90,40 @@ Design files located at `docs/HANDOFFS/stitch_project_initiation/`
 - `class-transformer` - DTO transformation
 
 ### External Services (Future)
-- Stripe (Payments)
-- M-Pesa (Payments)
-- Cloudflare R2 (Storage)
+- M-Pesa Daraja API (Payments) — Primary
+- Stripe (Payments) — Deferred
+- Cloudflare R2 (Storage) — Deferred
 
 ---
 
 ## Planning
 
 ### Current Milestone
-**✅ MVP COMPLETE - All 9 Phases Implemented**
+**Phase 1: Backend APIs — Complete**
 
-### Implementation Order (Completed)
-1. ~~**Phase 1:** Project Foundation~~ ✅
-2. ~~**Phase 2:** Authentication~~ ✅
-3. ~~**Phase 3:** Dashboard Layout~~ ✅
-4. ~~**Phase 4:** Market Prices Module~~ ✅
-5. ~~**Phase 5:** Farm Tracker Module~~ ✅
-6. ~~**Phase 6:** Community/Forum Module~~ ✅
-7. ~~**Phase 7:** Knowledge Base Module~~ ✅
-8. ~~**Phase 8:** Analytics Module~~ ✅
-9. ~~**Phase 9:** Premium/Subscription Features~~ ✅
+### Implementation Order
+1. ~~**Phase 0:** Repository & Foundation~~ ✅ (Session 1-2)
+2. ~~**Phase 1:** Backend APIs~~ ✅ (Session 3) — Markets, Commodities, Farms, Community
+3. **Phase 2:** Frontend — Dashboard (drives design language)
+4. **Phase 3:** Frontend — Auth pages
+5. **Phase 4:** Frontend — Market Prices
+6. **Phase 5:** Frontend — Farm Tracker
+7. **Phase 6:** Frontend — Community Hub + Forum
+8. **Phase 7:** Frontend — Knowledge Base + Analytics
+9. **Phase 8:** Frontend — Expert Correspondence
+10. **Phase 9:** M-Pesa Integration
+11. **Phase 10:** Polish & Launch
 
 ### Sessions Summary
 | Phase | Sessions | Status |
 |-------|----------|--------|
-| Phase 1: Project Foundation | 8 | ✅ Complete |
-| Phase 2: Authentication | 3 | ✅ Complete |
-| Phase 3: Dashboard Layout | 2 | ✅ Complete |
-| Phase 4: Market Prices | 3 | ✅ Complete |
-| Phase 5: Farm Tracker | 1 | ✅ Complete |
-| Phase 6: Community/Forum | 1 | ✅ Complete |
-| Phase 7: Knowledge Base | 1 | ✅ Complete |
-| Phase 8: Analytics | 1 | ✅ Complete |
-| Phase 9: Premium/Subscription | 1 | ✅ Complete |
-| **Total** | **21** | ✅ **MVP Complete** |
+| Phase 0: Repository & Foundation | 2 | ✅ Complete |
+| Phase 1: Backend APIs | 1 | ✅ Complete |
+| Phase 2: Frontend — Dashboard | TBD | Pending |
+| Phase 3-8: Frontend Screens | TBD | Pending |
+| Phase 9: M-Pesa Integration | TBD | Pending |
+| Phase 10: Polish & Launch | TBD | Pending |
+| **Total** | TBD | In Progress |
 
 ### Dependencies
 - Docker environment running (PostgreSQL, Redis)

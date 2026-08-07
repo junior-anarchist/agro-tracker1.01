@@ -1,0 +1,345 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Agro-Tracker - Public Forum</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#d3e4fe",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30",
+                        "outline": "#717973",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#944a23",
+                        "primary-container": "#1b4332",
+                        "outline-variant": "#c1c8c2",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#EF4444",
+                        "on-secondary-fixed": "#351000",
+                        "on-primary-fixed": "#002114",
+                        "on-surface-variant": "#414844",
+                        "surface-container-high": "#dce9ff",
+                        "success": "#10B981",
+                        "on-secondary": "#ffffff",
+                        "earth-brown-light": "#A16207",
+                        "secondary-fixed": "#ffdbcc",
+                        "on-tertiary-container": "#e79400",
+                        "surface-tint": "#3f6653",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#fd9e70",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "surface-container-low": "#eff4ff",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffddb8",
+                        "background": "#f8f9ff",
+                        "forest-green-muted": "#2D6A4F",
+                        "info": "#3B82F6",
+                        "surface": "#f8f9ff",
+                        "secondary-fixed-dim": "#ffb693",
+                        "primary-fixed": "#c1ecd4",
+                        "tertiary-container": "#563400",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-dim": "#cbdbf5",
+                        "inverse-surface": "#213145",
+                        "surface-container": "#e5eeff",
+                        "inverse-primary": "#a5d0b9",
+                        "premium-gold-gradient": "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)",
+                        "on-secondary-container": "#76340e",
+                        "on-primary-container": "#86af99",
+                        "slate-50": "#F8FAFC",
+                        "tertiary": "#382100",
+                        "on-error-container": "#93000a",
+                        "slate-900": "#0F172A",
+                        "on-secondary-fixed-variant": "#76330d",
+                        "warning": "#F59E0B",
+                        "on-surface": "#0b1c30",
+                        "primary": "#012d1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "max-width": "1440px",
+                        "md": "16px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "h1-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h1": ["Inter"],
+                        "caption": ["Inter"],
+                        "h3": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h2-mobile": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "h1": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "h3": ["28px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h2-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "h2": ["36px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .fill-icon { font-variation-settings: 'FILL' 1; }
+        
+        /* Smooth scrolling for mobile segments */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen pb-24">
+<!-- TopAppBar (Web & Mobile Hybrid) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface-bright dark:bg-surface-dim border-b border-outline-variant dark:border-outline shadow-sm">
+<div class="flex items-center gap-sm cursor-pointer hover:bg-surface-container-low transition-colors duration-200 rounded-full p-2" id="menuToggle">
+<span class="material-symbols-outlined text-forest-green-muted dark:text-primary-fixed-dim text-[24px]">menu</span>
+</div>
+<div class="flex-1 text-center">
+<h1 class="font-h3 text-h3-mobile md:text-h3 font-bold text-primary dark:text-primary-fixed">Agro-Tracker</h1>
+</div>
+<div class="flex items-center gap-sm cursor-pointer hover:bg-surface-container-low transition-colors duration-200 rounded-full p-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-forest-green-muted dark:text-primary-fixed-dim text-[24px]">notifications</span>
+</div>
+</header>
+<!-- NavigationDrawer (Hidden on Mobile by default, visible on Web) -->
+<aside class="hidden md:flex flex-col py-lg bg-surface-container-lowest dark:bg-surface-container-highest h-full w-72 fixed left-0 top-0 z-[60] border-r border-outline-variant shadow-2xl transition-transform duration-300 ease-in-out md:translate-x-0 -translate-x-full" id="sideDrawer">
+<div class="px-lg pb-lg border-b border-outline-variant mb-4">
+<div class="flex items-center gap-md">
+<img alt="User profile photo" class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a modern farmer in a bright, clean setting. High quality, crisp lighting, natural tones, modern SaaS aesthetic, small square avatar format." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS1yI-LmWFu4afTezLzmc_8Jis38yOdIOaZFC3WtyTnhlRPTt9kGSc0buhHH8hj2QISe-_TQaxyPD2TjjIYa-Qv7VnpoeTLhvBO_Zl87e6cj1UD3NFxtDykYg6kvsF9Hd8ePDeA_zxGLsikZWusJeSqG_woIlTLR6HFBq0RDls0etuR3YargVkPB_a_6Sf-kdPo1nMq3V_WKr9M-rJOn5r8I4Bz9g7he1z4z9KzVch24Z3wSHBxuCV6g">
+<div>
+<h2 class="font-body-lg text-body-lg font-semibold text-primary dark:text-primary-fixed">Alex Rivers</h2>
+<p class="font-caption text-caption text-on-surface-variant">Agro-Expert</p>
+<span class="inline-block mt-xs px-2 py-1 bg-premium-gold-gradient rounded text-[10px] text-white font-bold tracking-wide">Premium Plan</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-unit px-sm">
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-low rounded-lg mx-2 transition-all duration-300 ease-in-out hover:bg-surface-variant dark:hover:bg-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-body-lg text-body-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-low rounded-lg mx-2 transition-all duration-300 ease-in-out hover:bg-surface-variant dark:hover:bg-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-body-lg text-body-lg">Market Prices</span>
+</a>
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-low rounded-lg mx-2 transition-all duration-300 ease-in-out hover:bg-surface-variant dark:hover:bg-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="font-body-lg text-body-lg">Analytics</span>
+</a>
+<a class="flex items-center gap-md p-3 bg-primary-container text-on-primary-container rounded-lg mx-2 transition-all duration-300 ease-in-out hover:bg-surface-variant dark:hover:bg-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px] fill-icon">forum</span>
+<span class="font-body-lg text-body-lg font-medium">Community Hub</span>
+</a>
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-low rounded-lg mx-2 transition-all duration-300 ease-in-out hover:bg-surface-variant dark:hover:bg-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-body-lg text-body-lg">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Drawer Overlay (Mobile) -->
+<div class="fixed inset-0 bg-black/50 z-[55] hidden md:hidden" id="drawerOverlay"></div>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-margin-mobile md:px-margin-desktop md:ml-72 max-w-max-width mx-auto">
+<!-- Page Header -->
+<div class="mb-6">
+<h2 class="font-h2-mobile md:font-h2 text-h2-mobile md:text-h2 text-primary font-bold">Community Hub</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Connect, share, and learn with agricultural experts.</p>
+</div>
+<!-- Segmented Navigation -->
+<div class="mb-6 overflow-x-auto hide-scrollbar">
+<div class="flex gap-2 min-w-max">
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors">What's Hot</button>
+<button class="px-4 py-2 rounded-full bg-forest-green-muted text-white font-label-md text-label-md shadow-sm">Public Forum</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors">Experts</button>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="relative mb-8">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-[10px] pl-10 pr-4 py-3 font-body-sm text-body-sm text-on-surface placeholder-outline-variant focus:outline-none focus:ring-2 focus:ring-forest-green-muted transition-shadow shadow-sm" placeholder="Search discussions..." type="text">
+</div>
+<!-- Discussion Feed -->
+<div class="flex flex-col gap-4">
+<!-- Card 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-[0_1px_3px_0_rgba(0,0,0,0.05)] hover:-translate-y-[2px] transition-transform duration-200 cursor-pointer">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<img alt="Sarah Jenkins" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A small, clear headshot of a young female agronomist smiling gently. Soft natural lighting, crisp focus, modern minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWlF8I77VvVype2retmdW6LOeDI6PCFyTVOOZErXeU_Z_rv0VZOzEVsLjkdPA_S4ingh6NG4cX5xT7c2SfLDP5FX2vvA8ZviI-ggLG27e4dI0QI3mXxIDrWtpjwveSee11WVz5bELKKEYf5VFuJGWdJUEvcDpzM_kBNjlIOvjltJMrPEYkkWAYR3e2b75jH3OcNWu2E6_BeYbI2MHy-GkFtKjqyHw6O127F0nX4Wkir9sG8O_t4SqTgg">
+<div>
+<p class="font-label-md text-label-md text-primary font-semibold">Sarah Jenkins</p>
+<p class="font-caption text-caption text-on-surface-variant">2 hours ago</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-surface-container-low text-forest-green-muted rounded text-[10px] font-bold uppercase tracking-wider border border-outline-variant/50">Crops</span>
+</div>
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface mb-2 leading-tight">Best practices for Maize cultivation in Rift Valley</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 line-clamp-2">I've been experimenting with a new hybrid seed variety this season, but I'm concerned about the recent unpredictable rainfall patterns. Anyone have experience with deep-rooting techniques here?</p>
+<div class="flex items-center gap-4 text-outline border-t border-outline-variant/30 pt-3">
+<div class="flex items-center gap-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">thumb_up</span>
+<span class="font-caption text-caption">24</span>
+</div>
+<div class="flex items-center gap-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+<span class="font-caption text-caption">8</span>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-[0_1px_3px_0_rgba(0,0,0,0.05)] hover:-translate-y-[2px] transition-transform duration-200 cursor-pointer">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim text-primary flex items-center justify-center font-bold font-body-lg">
+                            MK
+                        </div>
+<div>
+<p class="font-label-md text-label-md text-primary font-semibold">Marcus Kimani</p>
+<p class="font-caption text-caption text-on-surface-variant">5 hours ago</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-surface-container-low text-earth-brown-light rounded text-[10px] font-bold uppercase tracking-wider border border-outline-variant/50">Livestock</span>
+</div>
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface mb-2 leading-tight">Managing heat stress in dairy cattle during dry season</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 line-clamp-2">Looking for cost-effective shade structures and water management strategies. Our milk yield has dropped by 15% over the last week despite increasing feed supplements.</p>
+<div class="flex items-center gap-4 text-outline border-t border-outline-variant/30 pt-3">
+<div class="flex items-center gap-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px] fill-icon text-forest-green-muted">thumb_up</span>
+<span class="font-caption text-caption text-forest-green-muted font-semibold">56</span>
+</div>
+<div class="flex items-center gap-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+<span class="font-caption text-caption">22</span>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-[0_1px_3px_0_rgba(0,0,0,0.05)] hover:-translate-y-[2px] transition-transform duration-200 cursor-pointer">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<img alt="David Ochieng" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A clear, professional portrait of an older male farmer with weathered features, wearing a clean collared shirt. Soft studio lighting, neutral background, modern corporate agriculture aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqZU3LPcUdAxv23JVqhROpoyhNR6YIWyE9tfk6jtY4sOTvnCtuzHLT1gsFPsezFmzb4tX2uVEzb7-jRLe7pErybXXsRI_zTFol4vIu85vsQSK1MN_6cxBvEYqSBjBYBRhR9DfwD3UKuJv2A7uJ6mfBIyfArDMBVciw6nrVk0UkR6-zKH4H8bykIJUFca3oT-9lXw2jogJro2_fM1i5K3jzFDYx-TvWH41iMPz4Bo8YiSAzJRsuV3FXxA">
+<div>
+<p class="font-label-md text-label-md text-primary font-semibold">David Ochieng</p>
+<p class="font-caption text-caption text-on-surface-variant">Yesterday</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-surface-container-low text-info rounded text-[10px] font-bold uppercase tracking-wider border border-outline-variant/50">Market</span>
+</div>
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface mb-2 leading-tight">Fertilizer price forecast for Q3 2024</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 line-clamp-2">Based on the recent supply chain disruptions, I've analyzed the historical data. Expecting a 10-12% price hike for DAP by September. Secure your stock now if possible.</p>
+<div class="flex items-center gap-4 text-outline border-t border-outline-variant/30 pt-3">
+<div class="flex items-center gap-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">thumb_up</span>
+<span class="font-caption text-caption">112</span>
+</div>
+<div class="flex items-center gap-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+<span class="font-caption text-caption">45</span>
+</div>
+</div>
+</article>
+<!-- Loading Indicator -->
+<div class="flex justify-center py-4">
+<span class="material-symbols-outlined animate-spin text-outline-variant text-[24px]">refresh</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-surface-bright/80 dark:bg-surface-dim/80 backdrop-blur-md z-50 rounded-t-xl border-t border-outline-variant dark:border-outline shadow-[0_-1px_3px_0_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]">grid_view</span>
+<span class="font-caption text-caption mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]">trending_up</span>
+<span class="font-caption text-caption mt-1">Prices</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]">query_stats</span>
+<span class="font-caption text-caption mt-1">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[24px] fill-icon">groups</span>
+<span class="font-caption text-caption mt-1">Forum</span>
+</a>
+</nav>
+<!-- Floating Action Button (New Post) -->
+<button class="fixed bottom-20 right-4 md:bottom-8 md:right-8 w-14 h-14 bg-forest-green-muted text-white rounded-full flex items-center justify-center shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-200 z-[45]">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<script>
+        // Simple mobile drawer toggle logic
+        const menuToggle = document.getElementById('menuToggle');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+
+        function toggleDrawer() {
+            const isClosed = sideDrawer.classList.contains('-translate-x-full');
+            if (isClosed) {
+                // Open
+                sideDrawer.classList.remove('hidden');
+                // slight delay to allow display:block to apply before transform
+                setTimeout(() => {
+                    sideDrawer.classList.remove('-translate-x-full');
+                    drawerOverlay.classList.remove('hidden');
+                }, 10);
+            } else {
+                // Close
+                sideDrawer.classList.add('-translate-x-full');
+                drawerOverlay.classList.add('hidden');
+                setTimeout(() => {
+                    sideDrawer.classList.add('hidden');
+                }, 300); // match transition duration
+            }
+        }
+
+        if (menuToggle && sideDrawer && drawerOverlay) {
+            menuToggle.addEventListener('click', toggleDrawer);
+            drawerOverlay.addEventListener('click', toggleDrawer);
+            
+            // Handle resize to ensure web view works if resized from mobile
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 768) {
+                    sideDrawer.classList.remove('hidden', '-translate-x-full');
+                    drawerOverlay.classList.add('hidden');
+                } else {
+                    sideDrawer.classList.add('hidden', '-translate-x-full');
+                }
+            });
+        }
+    </script>
+</body></html>

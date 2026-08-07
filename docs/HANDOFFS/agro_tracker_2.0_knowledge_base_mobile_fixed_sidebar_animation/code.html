@@ -1,0 +1,366 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Agro-Tracker - Knowledge Base</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#0b1c30",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-secondary-fixed-variant": "#76330d",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "success": "#10B981",
+                    "error-container": "#ffdad6",
+                    "forest-green-muted": "#2D6A4F",
+                    "surface-tint": "#3f6653",
+                    "outline-variant": "#c1c8c2",
+                    "on-tertiary-container": "#e79400",
+                    "surface-variant": "#d3e4fe",
+                    "secondary-fixed-dim": "#ffb693",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#274e3d",
+                    "slate-900": "#0F172A",
+                    "tertiary-container": "#563400",
+                    "on-secondary-fixed": "#351000",
+                    "on-surface": "#0b1c30",
+                    "primary-container": "#1b4332",
+                    "inverse-surface": "#213145",
+                    "primary-fixed-dim": "#a5d0b9",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#86af99",
+                    "secondary-fixed": "#ffdbcc",
+                    "primary-fixed": "#c1ecd4",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "surface": "#f8f9ff",
+                    "premium-gold-gradient": "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)",
+                    "earth-brown-light": "#A16207",
+                    "surface-container-low": "#eff4ff",
+                    "background": "#f8f9ff",
+                    "tertiary": "#382100",
+                    "secondary-container": "#fd9e70",
+                    "on-primary-fixed": "#002114",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "surface-container": "#e5eeff",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#a5d0b9",
+                    "primary": "#012d1d",
+                    "on-surface-variant": "#414844",
+                    "surface-dim": "#cbdbf5",
+                    "outline": "#717973",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-tertiary": "#ffffff",
+                    "slate-50": "#F8FAFC",
+                    "secondary": "#944a23",
+                    "on-error": "#ffffff",
+                    "warning": "#F59E0B",
+                    "on-secondary-container": "#76340e",
+                    "tertiary-fixed": "#ffddb8",
+                    "info": "#3B82F6",
+                    "error": "#EF4444",
+                    "on-tertiary-fixed": "#2a1700"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "margin-desktop": "32px",
+                    "max-width": "1440px",
+                    "2xl": "48px",
+                    "xl": "32px",
+                    "unit": "4px",
+                    "sm": "8px",
+                    "margin-mobile": "16px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "h1-mobile": ["Inter"],
+                    "caption": ["Inter"],
+                    "h2": ["Inter"],
+                    "h2-mobile": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h1": ["Inter"],
+                    "label-md": ["Inter"],
+                    "h3": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "h1-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                    "caption": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                    "h2": ["36px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                    "h2-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                    "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                    "h1": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                    "h3": ["28px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                    "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        /* Hide scrollbar for clean horizontal scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col md:flex-row pb-16 md:pb-0">
+<!-- TopNavBar (Mobile only for this intent) -->
+<header class="bg-surface/80 dark:bg-slate-900/80 backdrop-blur-md docked full-width top-0 sticky z-40 border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-mobile py-sm lg:hidden">
+<div class="flex items-center gap-2"><button class="hover:bg-surface-container-highest dark:hover:bg-slate-800 rounded-full p-2 transition-all active:scale-95 text-forest-green-muted dark:text-primary-fixed-dim" onclick="openSidebar()"><span class="material-symbols-outlined">menu</span></button>
+<span class="text-h2-mobile font-bold text-primary-container" style="font-family: Inter, sans-serif;">Agro-Tracker</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-highest dark:hover:bg-slate-800 rounded-full p-2 transition-all active:scale-95 text-forest-green-muted dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-surface-container-highest dark:hover:bg-slate-800 rounded-full p-2 transition-all active:scale-95 text-forest-green-muted dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 transition-opacity duration-300 ease-in-out opacity-0 pointer-events-none lg:hidden" id="mobile-sidebar-backdrop" onclick="closeSidebar()"></div><nav class="bg-surface-container-lowest dark:bg-slate-900 h-screen w-72 fixed left-0 top-0 z-50 flex flex-col border-r border-outline-variant dark:border-outline transition-transform duration-300 ease-in-out -translate-x-full lg:translate-x-0 overflow-y-auto" id="mobile-sidebar">
+<div class="flex flex-col h-full py-lg px-md">
+<!-- Header -->
+<div class="mb-8 px-4 flex flex-col gap-1 relative">
+<button class="absolute -right-2 -top-2 lg:hidden text-on-surface-variant hover:text-forest-green-muted transition-colors p-2" onclick="closeSidebar()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="flex items-center gap-3 mb-2">
+<span class="text-h3 font-h3 font-bold text-forest-green-muted dark:text-primary-fixed">Agro-Tracker</span>
+</div>
+<span class="font-caption text-caption text-on-surface-variant">Agricultural Intelligence</span>
+</div>
+<!-- Tabs -->
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-all duration-300 ease-in-out font-body-lg text-body-lg active:opacity-90 transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-all duration-300 ease-in-out font-body-lg text-body-lg active:opacity-90 transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="">Market Prices</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-all duration-300 ease-in-out font-body-lg text-body-lg active:opacity-90 transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-all duration-300 ease-in-out font-body-lg text-body-lg active:opacity-90 transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">agriculture</span>
+<span class="">Farm Tracker</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-all duration-300 ease-in-out font-body-lg text-body-lg active:opacity-90 transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="">Forum</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-forest-green-muted dark:text-primary-fixed font-bold border-r-4 border-forest-green-muted bg-surface-container-low transition-all duration-300 ease-in-out font-body-lg text-body-lg active:opacity-90 transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="">Knowledge Base</span>
+</a>
+</div>
+<!-- Footer & CTA -->
+<div class="mt-auto flex flex-col gap-4 px-2">
+<button class="w-full py-2 bg-gradient-to-r from-warning to-earth-brown-light text-white rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity shadow-sm">
+                    Upgrade to Premium
+                </button>
+<div class="flex flex-col gap-1 border-t border-outline-variant pt-4 mt-2">
+<a class="flex items-center gap-3 px-2 py-2 text-on-surface-variant hover:text-forest-green-muted transition-colors duration-300 font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-2 py-2 text-on-surface-variant hover:text-forest-green-muted transition-colors duration-300 font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="">Support</span>
+</a>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto lg:ml-72 p-margin-mobile md:p-margin-desktop flex flex-col gap-lg lg:gap-xl">
+<!-- Search Header -->
+<section class="flex flex-col gap-4 mt-2">
+<div>
+<h1 class="font-h1-mobile text-h1-mobile md:font-h1 md:text-h1 text-on-background mb-2">Knowledge Base</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Find expert guides, research, and best practices for modern farming.</p>
+</div>
+<div class="relative w-full max-w-2xl mx-auto">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-12 pr-4 py-4 rounded-xl border border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-forest-green-muted focus:border-forest-green-muted font-body-lg text-body-lg text-on-background placeholder:text-outline-variant transition-shadow shadow-sm" placeholder="Search guides, pests, soil types..." type="text">
+<button class="absolute right-2 top-1/2 -translate-y-1/2 bg-forest-green-muted text-white p-2 rounded-lg hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Browse by Subject Grid -->
+<section class="flex flex-col gap-4">
+<h2 class="font-h3 text-h3 text-on-background">Browse by Subject</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full">
+<!-- Subject Card 1 -->
+<a class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:shadow-sm transition-all group" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-forest-green-muted group-hover:text-primary-fixed" style="font-variation-settings: 'FILL' 1;">grass</span>
+</div>
+<span class="font-label-md text-label-md text-on-background text-center">Soil Health</span>
+</a>
+<!-- Subject Card 2 -->
+<a class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:shadow-sm transition-all group" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-forest-green-muted group-hover:text-primary-fixed" style="font-variation-settings: 'FILL' 1;">pest_control</span>
+</div>
+<span class="font-label-md text-label-md text-on-background text-center">Pest Control</span>
+</a>
+<!-- Subject Card 3 -->
+<a class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:shadow-sm transition-all group" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-forest-green-muted group-hover:text-primary-fixed" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<span class="font-label-md text-label-md text-on-background text-center">Irrigation</span>
+</a>
+<!-- Subject Card 4 -->
+<a class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center gap-3 hover:-translate-y-1 hover:shadow-sm transition-all group" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-forest-green-muted group-hover:text-primary-fixed" style="font-variation-settings: 'FILL' 1;">energy_savings_leaf</span>
+</div>
+<span class="font-label-md text-label-md text-on-background text-center">Crop Rotation</span>
+</a>
+</div>
+</section>
+<!-- Bento Grid: Featured & Trending -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Featured Research (Spans 8 columns on desktop) -->
+<div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm group cursor-pointer hover:shadow-md transition-shadow relative">
+<div class="bg-cover bg-center w-full h-64 md:h-80 relative" data-alt="A lush, expansive field of golden wheat at sunset, with a modern autonomous tractor operating in the distance. The lighting is warm and cinematic, casting long shadows that highlight the texture of the crops. The mood is optimistic and technologically advanced, reflecting the future of sustainable agriculture. Colors feature deep golds, vibrant greens, and a clear blue sky." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBTvsslsWJh7T_O69KuY1VkttVelkoDZqN7yAoCKizPg5MajjKeVisnKLEecUp0z2pMcmAbcaGnxykrOPbUZEHyDnPtSF6swUfjxfpGCUR70SpAvAiTBHFtrJ_UsN8Ph7mcOJIHpkh-8u8MUVLIBCpHtmg97hEwWggQh2GDWZ4lpGbKfykrbsKxSJQrkU9jPQ5cySFuNTyQCDXdX31gF0LKW8WBz8hBMCeB4OzFO8UZmdt5lG6Pw-05tA')">
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex flex-col gap-2">
+<span class="bg-primary-container text-primary-fixed font-caption text-caption px-2 py-1 rounded w-fit uppercase tracking-wider">Featured Research</span>
+<h3 class="font-h2-mobile text-h2-mobile text-white leading-tight group-hover:text-primary-fixed-dim transition-colors">Optimizing Nitrogen Usage in High-Yield Corn Variants</h3>
+</div>
+</div>
+<div class="p-6 flex flex-col gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Recent trials demonstrate a 15% reduction in fertilizer costs when implementing variable-rate application based on real-time soil moisture telemetry and predictive weather modeling.</p>
+<div class="flex items-center gap-4 mt-auto pt-2 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of a middle-aged agronomist in a field setting. He is wearing a plaid shirt and a wide-brimmed hat, smiling warmly. Soft, natural daylight illuminates his face against a slightly blurred background of green crops." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7_KKSXax-8-ylFwRuLhAhPTsP4jj5PvnkGghk7k5w2pEjA854zE2sHDtoFZTxjDJfYdggU5S9iP0IcWe-lzsg8D_qp6pIcrnOB71K19iE6ohzg5aFpveEan5xvBXWgXFjyZw4bsI3veur89_Uc3mX741HaBuK-vTqajcCxRVeMxe67jam_01MlwycgKpVzuYGWDSYTZqjkxa7_I9Zx5tDim_7acT_TRlXR8XJt2Y00TYkf3VfrFKkHg">
+<span class="font-label-md text-label-md text-on-background">Dr. E. Thorne</span>
+</div>
+<span class="font-caption text-caption text-outline flex items-center gap-1 ml-auto">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 8 min read
+                        </span>
+</div>
+</div>
+</div>
+<!-- Trending Guides List (Spans 4 columns) -->
+<div class="md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm flex flex-col h-full">
+<div class="flex items-center justify-between mb-4 pb-2 border-b border-outline-variant">
+<h3 class="font-h3 text-h3 text-on-background">Trending Now</h3>
+<span class="material-symbols-outlined text-forest-green-muted">trending_up</span>
+</div>
+<div class="flex flex-col gap-4 flex-1">
+<!-- List Item -->
+<a class="flex gap-3 items-start group" href="#">
+<div class="w-10 h-10 rounded bg-surface-container flex-shrink-0 flex items-center justify-center text-forest-green-muted font-bold">1</div>
+<div class="flex flex-col gap-1">
+<h4 class="font-label-md text-label-md text-on-background group-hover:text-forest-green-muted transition-colors line-clamp-2">Managing Fall Armyworm Invasions in Sorghum</h4>
+<span class="font-caption text-caption text-outline">Updated 2 days ago</span>
+</div>
+</a>
+<!-- List Item -->
+<a class="flex gap-3 items-start group" href="#">
+<div class="w-10 h-10 rounded bg-surface-container flex-shrink-0 flex items-center justify-center text-forest-green-muted font-bold">2</div>
+<div class="flex flex-col gap-1">
+<h4 class="font-label-md text-label-md text-on-background group-hover:text-forest-green-muted transition-colors line-clamp-2">Drought-Resistant Soybean Varieties for 2024</h4>
+<span class="font-caption text-caption text-outline">Over 5k views</span>
+</div>
+</a>
+<!-- List Item -->
+<a class="flex gap-3 items-start group" href="#">
+<div class="w-10 h-10 rounded bg-surface-container flex-shrink-0 flex items-center justify-center text-forest-green-muted font-bold">3</div>
+<div class="flex flex-col gap-1">
+<h4 class="font-label-md text-label-md text-on-background group-hover:text-forest-green-muted transition-colors line-clamp-2">Calibrating Seed Drills for No-Till Farming</h4>
+<span class="font-caption text-caption text-outline">Video Guide Included</span>
+</div>
+</a>
+</div>
+<button class="mt-4 w-full py-2 border border-outline-variant rounded-lg font-label-md text-label-md text-on-background hover:bg-surface-container-low transition-colors">
+                    View All Guides
+                </button>
+</div>
+</section>
+<!-- CTA Banner -->
+<section class="bg-forest-green-muted rounded-xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden mt-4">
+<!-- Decorative Background Element -->
+<div class="absolute -right-10 -top-10 opacity-10">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+</div>
+<div class="flex flex-col gap-2 z-10 text-center md:text-left">
+<h3 class="font-h2-mobile text-h2-mobile text-white">Need specialized advice?</h3>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim max-w-lg">Connect directly with certified agronomists to discuss your specific field conditions and crop challenges.</p>
+</div>
+<button class="z-10 bg-white text-forest-green-muted font-label-md text-label-md px-6 py-3 rounded-lg hover:bg-surface transition-colors shadow-sm whitespace-nowrap flex items-center gap-2">
+<span class="material-symbols-outlined">chat</span>
+                Consult an Expert
+            </button>
+</section>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="bg-surface-container-lowest dark:bg-slate-900 docked full-width bottom-0 z-50 lg:hidden border-t border-outline-variant dark:border-outline shadow-lg fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-4">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-3 py-1 font-caption text-caption active:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-3 py-1 font-caption text-caption active:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="">Prices</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-3 py-1 font-caption text-caption active:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 font-caption text-caption active:bg-surface-variant active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="">Forum</span>
+</a>
+</nav>
+<script>
+    function openSidebar() {
+        document.getElementById('mobile-sidebar').classList.remove('-translate-x-full');
+        document.getElementById('mobile-sidebar-backdrop').classList.remove('opacity-0', 'pointer-events-none');
+    }
+    
+    function closeSidebar() {
+        document.getElementById('mobile-sidebar').classList.add('-translate-x-full');
+        document.getElementById('mobile-sidebar-backdrop').classList.add('opacity-0', 'pointer-events-none');
+    }
+</script>
+</body></html>

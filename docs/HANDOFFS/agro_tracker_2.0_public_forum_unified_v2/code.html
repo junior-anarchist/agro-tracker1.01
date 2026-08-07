@@ -1,0 +1,499 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Agro-Tracker 2.0 | Public Forum</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#213145",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary-fixed-dim": "#ffb693",
+                        "secondary": "#944a23",
+                        "earth-brown-light": "#A16207",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-container": "#76340e",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "warning": "#F59E0B",
+                        "primary": "#1b4332",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-tertiary-container": "#e79400",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#fd9e70",
+                        "forest-green-muted": "#2D6A4F",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "inverse-primary": "#a5d0b9",
+                        "on-secondary-fixed": "#351000",
+                        "background": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "slate-50": "#F8FAFC",
+                        "tertiary-container": "#563400",
+                        "on-primary-container": "#86af99",
+                        "on-secondary-fixed-variant": "#76330d",
+                        "info": "#3B82F6",
+                        "success": "#10B981",
+                        "primary-container": "#1b4332",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "outline": "#717973",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container": "#e5eeff",
+                        "surface": "#f8f9ff",
+                        "on-primary-fixed": "#002114",
+                        "surface-container-high": "#dce9ff",
+                        "outline-variant": "#c1c8c2",
+                        "tertiary": "#382100",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "primary-fixed": "#c1ecd4",
+                        "on-surface": "#0b1c30",
+                        "secondary-fixed": "#ffdbcc",
+                        "on-surface-variant": "#414844",
+                        "on-background": "#0b1c30",
+                        "error": "#EF4444",
+                        "premium-gold-gradient": "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)",
+                        "slate-900": "#0F172A",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#3f6653",
+                        "surface-container-low": "#eff4ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "16px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "max-width": "1440px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "2xl": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Inter"],
+                        "label-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "h3": ["Inter"],
+                        "h2": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; }
+        .glass-header { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-tab { border-bottom: 2px solid #1b4332; color: #1b4332; font-weight: 600; }
+        .bento-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .bento-card:hover { transform: translateY(-2px); box-shadow: 0 4px 20px -5px rgba(0,0,0,0.05); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-on-surface overflow-hidden">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-white border-r border-outline-variant px-4 py-6 flex flex-col z-[60]">
+<div class="mb-10 px-2">
+<h1 class="font-h3 text-h3 font-bold text-primary tracking-tight">Agro-Tracker</h1>
+<p class="text-xs text-on-surface-variant font-medium">Smart Farming Solutions</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-sm text-body-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-body-sm text-body-sm font-medium">Market Prices</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-sm text-body-sm font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">agriculture</span>
+<span class="font-body-sm text-body-sm font-medium">Farm Tracker</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary text-white rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forum</span>
+<span class="font-body-sm text-body-sm">Forum</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-body-sm text-body-sm font-medium">Knowledge Base</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant space-y-1">
+<button class="w-full mb-4 bg-primary text-white py-2.5 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+                Add New Log
+            </button>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-sm text-body-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-sm text-body-sm font-medium">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 left-64 h-16 glass-header bg-surface/80 border-b border-outline-variant px-8 flex justify-between items-center z-50">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary transition-all" placeholder="Search discussions, experts, or trends..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-on-surface">Dr. K. Rotich</p>
+<p class="text-[10px] text-primary font-bold tracking-wider uppercase">Senior Agronomist</p>
+</div>
+<img class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed shadow-sm" data-alt="A professional headshot of a middle-aged Kenyan male agronomist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuy41GyRwZDsIUZI5yqwL0xiBEngMFjGZb9bObnPi492FiYF9eui2B2U71sG74B4riptnuucCi2YkSVhw7WrmLAdePWXA05KFuZC4n1cIyLJ_8J_kwmrgg-5X-O6mkFiswO1mKfiIkonV_CSYUuitpGlo2azfV46tUfk85Fsr6W7VhceuDy2kK7c8SlCi_36Vjg4VCK4LbK7VVimsokmvjPeh3SLfBt01FEi67Dd12lesR3u6wIVf6AA">
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="pt-16 flex-1 flex">
+<!-- Center Feed Content -->
+<div class="flex-1 px-8 py-8 overflow-y-auto max-h-[calc(100vh-64px)] bg-slate-50">
+<!-- Tab System -->
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-8 border-b border-outline-variant w-full">
+<button class="px-2 py-4 text-sm text-on-surface-variant hover:text-on-surface transition-all font-medium">What's Hot</button>
+<button class="px-2 py-4 text-sm active-tab">Public Forum</button>
+<button class="px-2 py-4 text-sm text-on-surface-variant hover:text-on-surface transition-all font-medium">Expert Correspondence</button>
+</div>
+</div>
+<div class="space-y-8">
+<!-- Featured Expert Discussion Card -->
+<section>
+<h2 class="text-xs font-bold text-primary uppercase tracking-widest mb-4">Featured Expert Spotlight</h2>
+<div class="bg-white rounded-2xl border border-outline-variant overflow-hidden shadow-sm flex flex-col md:flex-row hover:shadow-md transition-shadow">
+<div class="md:w-1/3 h-48 md:h-auto relative">
+<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOx-ORSDewhRc4YpJe43Uo-wVytktYNIFXTF50xYoqvnkZlpn-8YGUy4R4ZSyjLTk6I2Ia4yds5Vq_Wnq-ayZck1-gq7jmOTaaVyLe2mO7dIdU0frHT_VJP6TfLYQJBE6DHMNknnfTFOHWIOOTF7GfDC3H8VSvtPW_R_Pnp7vZWWeDmVOhW4wEWs3TMDiSmUdr2be2ubO5WplzDehg_t3N1dab0gtjsMnRACCLBKSuzznXfZasv83rKg')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 flex items-center gap-2">
+<span class="bg-warning text-primary text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">star</span> TOP RATED
+                                    </span>
+</div>
+</div>
+<div class="p-6 flex-1">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h3 class="font-h3 text-xl font-bold text-on-surface leading-tight">Optimizing Maize Yields in Eldoret: Advanced Nitrogen Management</h3>
+<p class="text-sm text-on-surface-variant mt-1 italic">Moderated by Dr. Samuel Mwangi • 12 Experts Participating</p>
+</div>
+<div class="flex -space-x-3">
+<img class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHKwJP5M70YG4zjS_CX6dYHjPpLXzgKRFeDX6QESm_BryoLddx-9jlfsBaD91RuWwxavex8gQPKaL7WFLYH6F43RohfGmo62jrY0unIOOer5xOSmdiTP8dedGs2xt41LVzpKCIezWSZN-0OF7dV6tfi1NfX7Q0yXMb4UEpJbP_YRRBsD63_6Y2MabTQhlGN3bId2lbVHDLKoLpQWROQu1bsQtVbEzC09-gkjyOa9o9QIOsCSbJ35D7eQ">
+<img class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-UJaDDHg10eu_rAf66RHee0mqJ4sZMGYcw0xaF45dkw5ErL_yiAk7W-2arR7nKrSbEvrlEj0KmdUBchMjGcTU-mQSM4-7WqVjNrf4lkexFxJHthe90dGufTTMCwFdewHZ5cRuzgzRzILi8wNKAbZyhL6kp6XN3Y4IdZGmcKBRvRXqwYtpuH7cwLWsey_I0xtz8acBk-WaK1MFCrFRs1PYO5aZNi5evvcOPtFwirGUhhWeqUExUq0ySw">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center text-[10px] font-bold text-primary">+9</div>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-3 mb-6">
+                                    "Recent soil data from Uasin Gishu indicates a 15% drop in organic matter. This discussion explores precision application of calcium ammonium nitrate (CAN) versus traditional methods to boost resilience ahead of the long rains..."
+                                </p>
+<div class="flex items-center justify-between">
+<div class="flex gap-4">
+<span class="text-xs font-medium text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">visibility</span> 2.4k Views
+                                        </span>
+<span class="text-xs font-medium text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">forum</span> 156 Comments
+                                        </span>
+</div>
+<button class="bg-primary text-white text-sm px-5 py-2 rounded-lg font-semibold hover:opacity-90 transition-all active:scale-[0.98]">Join Discussion</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Public Forum Posts Feed -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xs font-bold text-primary uppercase tracking-widest">Recent Discussions</h2>
+<div class="flex gap-2">
+<button class="text-xs font-semibold text-primary hover:underline">General</button>
+<span class="text-outline-variant">•</span>
+<button class="text-xs font-semibold text-primary hover:underline">Equipment</button>
+<span class="text-outline-variant">•</span>
+<button class="text-xs font-semibold text-primary hover:underline">Crops</button>
+<span class="text-outline-variant">•</span>
+<button class="text-xs font-semibold text-primary hover:underline">Livestock</button>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Post 1 -->
+<div class="bg-white p-5 rounded-2xl border border-outline-variant bento-card">
+<div class="flex gap-4">
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">arrow_drop_up</span></button>
+<span class="text-xs font-bold">24</span>
+<button class="hover:text-error transition-colors"><span class="material-symbols-outlined">arrow_drop_down</span></button>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary-container text-white text-[10px] font-bold px-2 py-0.5 rounded">CROPS</span>
+<span class="text-[11px] text-on-surface-variant font-medium">• Posted by David Kamau • 2 hours ago</span>
+</div>
+<h4 class="font-bold text-on-surface text-lg mb-2">Best practices for Maize cultivation in the Rift Valley during dry spells?</h4>
+<p class="text-sm text-on-surface-variant mb-4">I've noticed changing weather patterns affecting early planting. What drought-resistant maize varieties have you successfully grown in Nakuru county recently? Looking for advice on optimizing irrigation with limited water supply.</p>
+<div class="flex gap-3">
+<button class="flex items-center gap-1 text-xs text-on-surface-variant font-medium hover:text-primary">
+<span class="material-symbols-outlined text-sm">chat_bubble_outline</span> 12 Comments
+                                            </button>
+<button class="flex items-center gap-1 text-xs text-on-surface-variant font-medium hover:text-primary">
+<span class="material-symbols-outlined text-sm">share</span> Share
+                                            </button>
+<button class="flex items-center gap-1 text-xs text-on-surface-variant font-medium hover:text-primary">
+<span class="material-symbols-outlined text-sm">bookmark_border</span> Save
+                                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Post 2 -->
+<div class="bg-white p-5 rounded-2xl border border-outline-variant bento-card">
+<div class="flex gap-4">
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">arrow_drop_up</span></button>
+<span class="text-xs font-bold">45</span>
+<button class="hover:text-error transition-colors"><span class="material-symbols-outlined">arrow_drop_down</span></button>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary-container text-white text-[10px] font-bold px-2 py-0.5 rounded">LIVESTOCK</span>
+<span class="text-[11px] text-on-surface-variant font-medium">• Posted by Grace Wanjiku • 5 hours ago</span>
+</div>
+<h4 class="font-bold text-on-surface text-lg mb-2">Managing tick-borne diseases in dairy cattle post-rainy season</h4>
+<p class="text-sm text-on-surface-variant mb-4">With the recent heavy rains in Central Kenya, I'm seeing an uptick in tick infestations despite regular dipping. Has anyone switched to a different acaricide brand with better results? Let's discuss herd management strategies.</p>
+<div class="flex gap-3">
+<button class="flex items-center gap-1 text-xs text-on-surface-variant font-medium hover:text-primary">
+<span class="material-symbols-outlined text-sm">chat_bubble_outline</span> 8 Comments
+                                            </button>
+<button class="flex items-center gap-1 text-xs text-on-surface-variant font-medium hover:text-primary">
+<span class="material-symbols-outlined text-sm">share</span> Share
+                                            </button>
+<button class="flex items-center gap-1 text-xs text-on-surface-variant font-medium hover:text-primary">
+<span class="material-symbols-outlined text-sm">bookmark_border</span> Save
+                                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Post 3 -->
+<div class="bg-white p-5 rounded-2xl border border-outline-variant bento-card">
+<div class="flex gap-4">
+<div class="flex flex-col items-center gap-1 text-on-surface-variant">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">arrow_drop_up</span></button>
+<span class="text-xs font-bold">112</span>
+<button class="hover:text-error transition-colors"><span class="material-symbols-outlined">arrow_drop_down</span></button>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary-container text-white text-[10px] font-bold px-2 py-0.5 rounded">EQUIPMENT</span>
+<span class="text-[11px] text-on-surface-variant font-medium">• Posted by John Mutua • 1 day ago</span>
+</div>
+<h4 class="font-bold text-on-surface text-lg mb-2">Review: Solar-powered water pumps for smallholder farms</h4>
+<p class="text-sm text-on-surface-variant mb-4">I recently invested in a 200W solar water pump for my 2-acre tomato farm in Machakos. It's been a game changer for reducing fuel costs. Here is a breakdown of the installation process and ROI calculations for those considering the switch.</p>
+<div class="flex gap-3">
+<button class="flex items-center gap-1 text-xs text-on-surface-variant font-medium hover:text-primary">
+<span class="material-symbols-outlined text-sm">chat_bubble_outline</span> 34 Comments
+                                            </button>
+<button class="flex items-center gap-1 text-xs text-on-surface-variant font-medium hover:text-primary">
+<span class="material-symbols-outlined text-sm">share</span> Share
+                                            </button>
+<button class="flex items-center gap-1 text-xs text-on-surface-variant font-medium hover:text-primary">
+<span class="material-symbols-outlined text-sm">bookmark_border</span> Save
+                                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Right Sidebar (Bento Style) -->
+<aside class="w-80 bg-white border-l border-outline-variant p-6 space-y-6 hidden lg:block overflow-y-auto max-h-[calc(100vh-64px)]">
+<!-- Community Stats Widget -->
+<div class="bg-primary-container text-white p-6 rounded-2xl">
+<h3 class="text-xs font-bold uppercase tracking-widest opacity-70 mb-4">Hub Activity</h3>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-2xl font-bold">1,204</p>
+<p class="text-[10px] font-medium uppercase tracking-tight">Active Now</p>
+</div>
+<div>
+<p class="text-2xl font-bold">45</p>
+<p class="text-[10px] font-medium uppercase tracking-tight">New Topics</p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-white/20">
+<p class="text-xs font-medium mb-2">Weekly Engagement</p>
+<div class="h-16 flex items-end gap-1">
+<div class="bg-primary-fixed w-full h-1/2 rounded-t-sm"></div>
+<div class="bg-primary-fixed w-full h-2/3 rounded-t-sm"></div>
+<div class="bg-primary-fixed w-full h-full rounded-t-sm"></div>
+<div class="bg-primary-fixed w-full h-3/4 rounded-t-sm"></div>
+<div class="bg-primary-fixed w-full h-4/5 rounded-t-sm"></div>
+<div class="bg-primary-fixed w-full h-1/2 rounded-t-sm"></div>
+<div class="bg-white/80 w-full h-3/5 rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- Top Experts Directory -->
+<div>
+<div class="flex items-center justify-between mb-4 px-1">
+<h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Top Experts</h3>
+<button class="text-[10px] font-bold text-primary uppercase">View All</button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3 p-3 rounded-xl hover:bg-surface-container-low transition-colors group cursor-pointer border border-transparent hover:border-outline-variant">
+<img class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCujzBZy0cBSi4YeyqPVeW0DC_jX4RnFa3eSpyxrnoTXjc0Kc8W-9o77uojdpZmGiztql-B1-EI8TAMx3qPdLjtiM1_iGKJLg2UuZ7rRIQEfLzXrGbN-D5ylW9-C8xiPABNuD89Zs3sOQR2MvhVljiJXyzCN_Wjxe34qcKzN3XHXUhG_zdTqVXn_qLFXyvJG8QnGg0VCBkrtAOOwjWGW9pFOTWiBO9nJZxLSblKDOuSrARsjyjFrKzc7w">
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Dr. Omondi</p>
+<p class="text-[11px] text-on-surface-variant">Agronomist</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">verified</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl hover:bg-surface-container-low transition-colors group cursor-pointer border border-transparent hover:border-outline-variant">
+<img class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqLH2yZC7iFOmET0HOmDaVny-7VEplNm-bz3coxvXUnoYEzU6WGIx7DWx_BuJNNBC1AKfE8JwvdyUFWst1DXqcE4Ra5qE1UAs91Gj3RnbiOBkeuYaWJM6ar9hq1cxR9_GpeLo_w3RxcXTRzUsMeQDwywNCm2G24FIoIRcNpIefSt7MuzJCy5DgrTVr7IL9NrK-IkiYgGHRytYr24wgLD2nUPmdLEioO1VBPyxKKqQ33QBXh1cxIEuAvQ">
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Sarah Njuguna</p>
+<p class="text-[11px] text-on-surface-variant">Agri-Finance</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">verified</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-xl hover:bg-surface-container-low transition-colors group cursor-pointer border border-transparent hover:border-outline-variant">
+<img class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfNZyhBqsWYakA_fE6GzVHHFE0Yoc8qcoSlp2gswrVRg5HQsKhTKABMYLEct7I50mOkBbBSPfTfn-iDh3KMIpIpGh5rQ-V5QEO7n2bdcHFMOPK94-X3tCJSoLRM2gZz4SGLZpKLr_ByQ8ImFk8IXcntbZ-pMQRGMS542-bI9ocbbGeexqHGXHDe4qe5JqomgKbRT1swd-4x8yhRK5gxWSvJU5NXqxFG_Njo-eWnqQ1Jli1yS2Sxafb-Q">
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Mzee Kipchoge</p>
+<p class="text-[11px] text-on-surface-variant">Veteran Farmer</p>
+</div>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 transition-opacity">verified</span>
+</div>
+</div>
+</div>
+<!-- Upcoming Community Events -->
+<div class="bg-surface-container p-5 rounded-2xl border border-outline-variant">
+<h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">Webinars &amp; Field Days</h3>
+<div class="space-y-4">
+<div class="flex gap-3">
+<div class="bg-white w-10 h-10 rounded-lg flex flex-col items-center justify-center border border-outline-variant shrink-0">
+<span class="text-[10px] font-bold text-error uppercase leading-none">Oct</span>
+<span class="text-sm font-bold text-on-surface leading-none">14</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface leading-tight">Post-Harvest Handling Field Day</p>
+<p class="text-[10px] text-on-surface-variant mt-1">Nakuru County Showgrounds</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="bg-white w-10 h-10 rounded-lg flex flex-col items-center justify-center border border-outline-variant shrink-0">
+<span class="text-[10px] font-bold text-error uppercase leading-none">Oct</span>
+<span class="text-sm font-bold text-on-surface leading-none">18</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface leading-tight">Digital Marketing for Smallholders</p>
+<p class="text-[10px] text-on-surface-variant mt-1">Online Webinar • 3PM EAT</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-5 bg-white border border-outline-variant text-primary py-2 rounded-lg text-[11px] font-bold hover:bg-surface-container-low transition-all">VIEW CALENDAR</button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Mobile Navigation Bar (md:hidden) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white border-t border-outline-variant flex items-center justify-around px-2 z-[70]">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="text-[10px] font-medium">Prices</span>
+</button>
+<button class="flex flex-col items-center gap-1 bg-primary text-white px-4 py-1 rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forum</span>
+<span class="text-[10px] font-bold">Forum</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-medium">Analysis</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</button>
+</nav>
+<!-- Global Floating Action Button -->
+<button class="fixed bottom-24 right-8 w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all z-[65] lg:bottom-12 lg:right-96">
+<span class="material-symbols-outlined text-3xl">add_comment</span>
+</button>
+<script>
+        // Simple Interaction logic for Tab Switching
+        const tabs = document.querySelectorAll('.active-tab, button.text-on-surface-variant');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                // If in tab container
+                if(tab.parentElement.classList.contains('gap-8')) {
+                    const allTabs = tab.parentElement.querySelectorAll('button');
+                    allTabs.forEach(t => {
+                        t.classList.remove('active-tab');
+                        t.classList.add('text-on-surface-variant', 'font-medium');
+                    });
+                    tab.classList.add('active-tab');
+                    tab.classList.remove('text-on-surface-variant', 'font-medium');
+                }
+            });
+        });
+
+        // Search bar interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('max-w-xl');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('max-w-xl');
+        });
+    </script>
+</body></html>

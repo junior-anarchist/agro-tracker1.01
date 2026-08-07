@@ -1,0 +1,540 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Agro-Tracker - Market Prices</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-background": "#0b1c30",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-secondary-fixed-variant": "#76330d",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#f8f9ff",
+                      "surface-container-high": "#dce9ff",
+                      "success": "#10B981",
+                      "error-container": "#ffdad6",
+                      "forest-green-muted": "#2D6A4F",
+                      "surface-tint": "#3f6653",
+                      "outline-variant": "#c1c8c2",
+                      "on-tertiary-container": "#e79400",
+                      "surface-variant": "#d3e4fe",
+                      "secondary-fixed-dim": "#ffb693",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed-variant": "#274e3d",
+                      "slate-900": "#0F172A",
+                      "tertiary-container": "#563400",
+                      "on-secondary-fixed": "#351000",
+                      "on-surface": "#0b1c30",
+                      "primary-container": "#1b4332",
+                      "inverse-surface": "#213145",
+                      "primary-fixed-dim": "#a5d0b9",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#86af99",
+                      "secondary-fixed": "#ffdbcc",
+                      "primary-fixed": "#c1ecd4",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "surface": "#f8f9ff",
+                      "premium-gold-gradient": "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)",
+                      "earth-brown-light": "#A16207",
+                      "surface-container-low": "#eff4ff",
+                      "background": "#f8f9ff",
+                      "tertiary": "#382100",
+                      "secondary-container": "#fd9e70",
+                      "on-primary-fixed": "#002114",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "surface-container": "#e5eeff",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#a5d0b9",
+                      "primary": "#012d1d",
+                      "on-surface-variant": "#414844",
+                      "surface-dim": "#cbdbf5",
+                      "outline": "#717973",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-tertiary": "#ffffff",
+                      "slate-50": "#F8FAFC",
+                      "secondary": "#944a23",
+                      "on-error": "#ffffff",
+                      "warning": "#F59E0B",
+                      "on-secondary-container": "#76340e",
+                      "tertiary-fixed": "#ffddb8",
+                      "info": "#3B82F6",
+                      "error": "#EF4444",
+                      "on-tertiary-fixed": "#2a1700"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "margin-desktop": "32px",
+                      "max-width": "1440px",
+                      "2xl": "48px",
+                      "xl": "32px",
+                      "unit": "4px",
+                      "sm": "8px",
+                      "margin-mobile": "16px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "h1-mobile": [
+                              "Inter"
+                      ],
+                      "caption": [
+                              "Inter"
+                      ],
+                      "h2": [
+                              "Inter"
+                      ],
+                      "h2-mobile": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "h1": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "h3": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "h1-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "h2": [
+                              "36px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "h2-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "h1": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "h3": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .sparkline-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 2s ease-out forwards;
+        }
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-sm min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Hidden on Mobile) -->
+<!-- Mobile Sidebar (Hidden by default) -->
+<div id="mobile-sidebar-container" class="fixed inset-0 z-50 lg:hidden pointer-events-none">
+    <!-- Backdrop -->
+    <div id="mobile-sidebar-backdrop" class="absolute inset-0 bg-on-background/50 opacity-0 transition-opacity duration-300 ease-in-out"></div>
+    
+    <!-- Sidebar Panel -->
+    <aside id="mobile-sidebar-panel" class="absolute left-0 top-0 h-full w-64 bg-surface-container-lowest dark:bg-slate-900 shadow-xl -translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-r border-outline-variant dark:border-outline">
+        <div class="flex flex-col h-full py-lg px-md">
+            <div class="flex justify-between items-center mb-xl px-sm">
+                <div>
+                    <span class="text-h3 font-h3 font-bold text-forest-green-muted dark:text-primary-fixed">Agro-Tracker</span>
+                    <p class="font-caption text-caption text-on-surface-variant mt-1">Agricultural Intelligence</p>
+                </div>
+                <button id="close-mobile-menu" class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <ul class="flex flex-col gap-sm flex-grow font-body-lg text-body-lg">
+                <li class="">
+                    <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low transition-colors" href="#">
+                        <span class="material-symbols-outlined">dashboard</span>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="">
+                    <a class="flex items-center gap-md px-md py-sm rounded-lg text-forest-green-muted dark:text-primary-fixed font-bold bg-surface-container-low transition-colors" href="#">
+                        <span class="material-symbols-outlined">payments</span>
+                        Market Prices
+                    </a>
+                </li>
+                <li class="">
+                    <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low transition-colors" href="#">
+                        <span class="material-symbols-outlined">query_stats</span>
+                        Analytics
+                    </a>
+                </li>
+                <li class="">
+                    <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low transition-colors" href="#">
+                        <span class="material-symbols-outlined">forum</span>
+                        Forum
+                    </a>
+                </li>
+            </ul>
+            <div class="mt-auto pt-md border-t border-outline-variant">
+                <button class="w-full py-sm px-md rounded-lg bg-forest-green-muted text-on-primary font-label-md text-label-md mb-md" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+                    Upgrade to Premium
+                </button>
+                <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-outline" href="#">
+                    <span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+            </div>
+        </div>
+    </aside>
+</div><nav class="bg-surface-container-lowest dark:bg-slate-900 h-screen w-64 fixed left-0 top-0 hidden lg:flex flex-col border-r border-outline-variant dark:border-outline">
+<div class="flex flex-col h-full py-lg px-md">
+<div class="mb-xl px-sm">
+<span class="text-h3 font-h3 font-bold text-forest-green-muted dark:text-primary-fixed">Agro-Tracker</span>
+<p class="font-caption text-caption text-on-surface-variant mt-1">Agricultural Intelligence</p>
+</div>
+<ul class="flex flex-col gap-sm flex-grow font-body-lg text-body-lg">
+<li class="">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-forest-green-muted dark:text-primary-fixed font-bold border-r-4 border-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-colors duration-200 opacity-90 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                        Market Prices
+                    </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+                        Analytics
+                    </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="agriculture">agriculture</span>
+                        Farm Tracker
+                    </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+                        Forum
+                    </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                        Knowledge Base
+                    </a>
+</li>
+</ul>
+<div class="mt-auto flex flex-col gap-sm">
+<button class="w-full py-sm px-md rounded-lg bg-forest-green-muted text-on-primary font-label-md text-label-md hover:opacity-90 transition-opacity" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+                    Upgrade to Premium
+                </button>
+<div class="h-px bg-outline-variant dark:bg-outline my-sm"></div>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low transition-colors duration-200 font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-outline hover:text-forest-green-muted hover:bg-surface-container-low transition-colors duration-200 font-body-lg text-body-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                    Support
+                </a>
+</div>
+</div>
+</nav>
+<div class="flex-1 flex flex-col min-h-screen lg:ml-64 w-full">
+<!-- TopNavBar (Docked top) -->
+<header class="bg-surface/80 dark:bg-slate-900/80 backdrop-blur-md docked full-width top-0 sticky z-40 border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full px-margin-mobile lg:px-margin-desktop py-sm lg:ml-0 lg:w-full">
+<div class="flex items-center gap-md"><button id="open-mobile-menu" class="p-2 -ml-2 text-forest-green-muted lg:hidden hover:bg-surface-container-highest rounded-full transition-all">
+    <span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-h2-mobile font-h2-mobile font-bold text-primary-container lg:hidden">Agro-Tracker</span>
+<!-- Search input area (desktop mostly) -->
+<div class="hidden md:flex items-center bg-surface-container-low rounded-full px-4 py-2 border border-outline-variant">
+<span class="material-symbols-outlined text-outline mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm p-0 w-64 text-on-surface" placeholder="Search commodities..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-forest-green-muted dark:text-primary-fixed-dim hover:bg-surface-container-highest dark:hover:bg-slate-800 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-forest-green-muted dark:text-primary-fixed-dim hover:bg-surface-container-highest dark:hover:bg-slate-800 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop pb-24 md:pb-margin-desktop">
+<!-- Mobile Search (only if top nav search is hidden) -->
+<div class="md:hidden flex items-center bg-surface-container-lowest rounded-full px-4 py-2 border border-outline-variant mb-md">
+<span class="material-symbols-outlined text-outline mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 font-body-sm text-body-sm p-0 w-full text-on-surface" placeholder="Search markets..." type="text">
+</div>
+<!-- Category Tabs -->
+<div class="flex overflow-x-auto no-scrollbar gap-sm mb-lg pb-2 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<button class="px-4 py-2 rounded-full bg-forest-green-muted text-on-primary font-label-md text-label-md whitespace-nowrap">Grains</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-low transition-colors">Legumes</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-low transition-colors">Vegetables</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-low transition-colors">Fruits</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-low transition-colors">Livestock</button>
+</div>
+<!-- Main Price Hero Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg shadow-sm mb-lg hover:-translate-y-[2px] transition-transform duration-300">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h2 class="font-h2-mobile text-h2-mobile text-on-surface mb-1">White Maize</h2>
+<span class="font-caption text-caption text-on-surface-variant bg-surface-container px-2 py-1 rounded-md">Per 90kg Bag</span>
+</div>
+<div class="flex items-center gap-1 text-success bg-success/10 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="font-label-md text-label-md">+4.2%</span>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-end md:items-center justify-between gap-md">
+<div class="font-h1-mobile text-h1-mobile text-forest-green-muted w-full md:w-auto">
+                        KES 3,450
+                    </div>
+<!-- Simplified Sparkline -->
+<div class="w-full md:w-48 h-16 relative">
+<svg class="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 100 30">
+<path class="sparkline-path" d="M0,25 C10,25 20,20 30,22 C40,24 50,15 60,18 C70,21 80,10 90,12 C95,13 100,5 100,5" fill="none" stroke="#2D6A4F" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M0,25 C10,25 20,20 30,22 C40,24 50,15 60,18 C70,21 80,10 90,12 C95,13 100,5 100,5 L100,30 L0,30 Z" fill="url(#sparkline-gradient)" opacity="0.2"></path>
+<defs>
+<linearGradient id="sparkline-gradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2D6A4F" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#2D6A4F" stop-opacity="0"></stop>
+</linearGradient>
+</defs>
+</svg>
+</div>
+</div>
+</div>
+<!-- AI Insight Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md mb-lg flex gap-md items-start shadow-sm relative overflow-hidden">
+<!-- Decorative background blob for AI feel -->
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-warning/10 rounded-full blur-2xl"></div>
+<div class="w-10 h-10 rounded-full bg-warning/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-warning" data-weight="fill">lightbulb</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h3 class="font-label-md text-label-md text-on-surface">Market Forecast</h3>
+<span class="font-caption text-caption px-2 py-0.5 rounded-full bg-warning/10 text-earth-brown-light border border-warning/20">85% Confidence</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                        Prices expected to rise slightly over the next two weeks due to delayed short rains in the Rift Valley region. Consider holding stock if storage allows.
+                    </p>
+</div>
+</div>
+<!-- Regional Prices List -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="px-lg py-md border-b border-outline-variant bg-surface-container-lowest">
+<h3 class="font-label-md text-label-md text-on-surface">Regional Prices</h3>
+</div>
+<div class="divide-y divide-outline-variant/50">
+<!-- Row 1: Nairobi -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant font-label-md">NBI</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Nairobi (NCPB)</div>
+<div class="font-caption text-caption text-on-surface-variant">Updated 2h ago</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-md text-label-md text-on-surface">KES 3,600</div>
+<div class="font-caption text-caption text-success flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                                1.2%
+                            </div>
+</div>
+</div>
+<!-- Row 2: Mombasa -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant font-label-md">MSA</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Mombasa (Kongowea)</div>
+<div class="font-caption text-caption text-on-surface-variant">Updated 4h ago</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-md text-label-md text-on-surface">KES 3,850</div>
+<div class="font-caption text-caption text-error flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span>
+                                0.5%
+                            </div>
+</div>
+</div>
+<!-- Row 3: Eldoret -->
+<div class="p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant font-label-md">ELD</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Eldoret Main</div>
+<div class="font-caption text-caption text-on-surface-variant">Updated 1h ago</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-md text-label-md text-on-surface">KES 3,200</div>
+<div class="font-caption text-caption text-on-surface-variant flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-[14px]">horizontal_rule</span>
+                                0.0%
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 bg-surface dark:bg-slate-900 px-4 docked full-width z-50 lg:hidden border-t border-outline-variant dark:border-outline shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-3 py-1 active:bg-surface-variant rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-caption text-caption mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-caption text-caption mt-1">Prices</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-3 py-1 active:bg-surface-variant rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-caption text-caption mt-1">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-3 py-1 active:bg-surface-variant rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-caption text-caption mt-1">Forum</span>
+</a>
+</nav>
+<script>
+        // Simple JS for tab interaction (visual only)
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.overflow-x-auto button');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Reset all
+                    tabs.forEach(t => {
+                        t.classList.remove('bg-forest-green-muted', 'text-on-primary');
+                        t.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+                    });
+                    // Set active
+                    tab.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface');
+                    tab.classList.add('bg-forest-green-muted', 'text-on-primary');
+                });
+            });
+        });
+    </script>
+
+
+<script>
+(function() {
+    const container = document.getElementById('mobile-sidebar-container');
+    const backdrop = document.getElementById('mobile-sidebar-backdrop');
+    const panel = document.getElementById('mobile-sidebar-panel');
+    const openBtn = document.getElementById('open-mobile-menu');
+    const closeBtn = document.getElementById('close-mobile-menu');
+
+    function openMenu() {
+        container.classList.remove('pointer-events-none');
+        backdrop.classList.replace('opacity-0', 'opacity-100');
+        panel.classList.replace('-translate-x-full', 'translate-x-0');
+    }
+
+    function closeMenu() {
+        container.classList.add('pointer-events-none');
+        backdrop.classList.replace('opacity-100', 'opacity-0');
+        panel.classList.replace('translate-x-0', '-translate-x-full');
+    }
+
+    openBtn?.addEventListener('click', openMenu);
+    closeBtn?.addEventListener('click', closeMenu);
+    backdrop?.addEventListener('click', closeMenu);
+})();
+</script>
+
+</body></html>
