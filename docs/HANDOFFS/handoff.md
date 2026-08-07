@@ -1,4 +1,4 @@
-# Handoff — Session 5: Auth Pages & Landing
+# Handoff — Session 6: Market Prices Screen
 
 **Date:** 2026-08-07
 **Status:** Complete
@@ -16,27 +16,27 @@ All modules implemented:
 
 ### Frontend (apps/web)
 
-#### Auth System
+#### Screens Implemented
+| Screen | Route | Status |
+|--------|-------|--------|
+| Landing | `/` | ✅ |
+| Login | `/login` | ✅ |
+| Register | `/register` | ✅ |
+| Forgot Password | `/forgot-password` | ✅ |
+| Dashboard | `/dashboard` | ✅ |
+| Market Prices | `/dashboard/market-prices` | ✅ |
+
+#### Components Built
 | Component | Status |
 |-----------|--------|
-| API client (`lib/api.ts`) | ✅ |
-| Auth context (`lib/auth.tsx`) | ✅ |
-| Login page (`/login`) | ✅ |
-| Register page (`/register`) | ✅ |
-| Forgot password (`/forgot-password`) | ✅ |
-
-#### Landing Page (`/`)
-- Header with Sign in / Get Started
-- Hero section with CTAs
-- Features grid (6 cards)
-- CTA section
-- Footer
-
-#### Dashboard (`/dashboard`)
-- Design system implemented
-- Sidebar navigation
-- Stat cards, price chart, alerts, quick actions
-- Regional activity, market sentiment
+| Sidebar navigation | ✅ |
+| Header with search | ✅ |
+| StatCard, BentoCard | ✅ |
+| PriceChart, TrendChart | ✅ |
+| AlertsPanel, QuickActions | ✅ |
+| RegionalActivity, MarketSentiment | ✅ |
+| ExpertInsight, ForecastGauge | ✅ |
+| MarketTable | ✅ |
 
 ---
 
@@ -46,25 +46,22 @@ All modules implemented:
 ## Files Created This Session
 ```
 apps/web/src/
-├── lib/
-│   ├── api.ts
-│   └── auth.tsx
-├── app/
-│   ├── layout.tsx (updated)
-│   ├── page.tsx (landing page)
-│   └── (auth)/
-│       ├── login/page.tsx
-│       ├── register/page.tsx
-│       └── forgot-password/page.tsx
+├── components/
+│   ├── trend-chart.tsx
+│   ├── expert-insight.tsx
+│   ├── forecast-gauge.tsx
+│   └── market-table.tsx
+└── app/(dashboard)/
+    └── market-prices/page.tsx
 ```
 
 ## Known Issues
 - M-Pesa credentials needed before Phase 9
 - Environment variables not yet configured
+- API integration pending for all screens
 
 ## Open Decisions
-- Protected route wrapper not yet implemented
-- Additional screens: Market Prices, Farm Tracker, Forum, Knowledge Base, Analytics, Expert Correspondence
+- Additional screens: Farm Tracker, Forum, Knowledge Base, Analytics, Expert Correspondence
 
 ---
 
@@ -79,4 +76,4 @@ apps/web/src/
 ---
 
 ## Next Objective
-**Session 6:** Market Prices screen — commodity prices with filtering and historical charts
+**Session 7:** Farm Tracker screen — farm management with fields, crops, harvests, expenses, sales
