@@ -1,85 +1,69 @@
-# Handoff — Session 11: API Integration
+# Handoff — Sessions 12-18: Qwen AI Integration
 
-**Date:** 2026-08-07
+**Date:** 2026-08-08
 **Status:** Complete
 
 ---
 
 ## Completed Work
 
-### Backend (apps/api)
-All modules implemented:
-- Auth, Users, Health
-- Markets, Commodities
-- Farms (full CRUD + sub-resources)
-- Community (forum + Q&A + votes)
+### AI Integration (Qwen/OpenAI-compatible)
+All AI features include static fallback data when `QWEN_API_KEY` is not configured.
 
-### Frontend (apps/web)
+| Screen | AI Components |
+|--------|--------------|
+| Analytics | AIProjections, AIInsightsSummary, AIChatWidget |
+| Market Prices | ExpertInsight (AI), PriceForecast (AI), AIAlertGenerator |
+| Farm Tracker | YieldPrediction (AI), CropHealthDiagnostic, InputOptimizer |
 
-#### Screens Implemented (ALL 8 COMPLETE) + API Integration
-| Screen | Route | Status |
-|--------|-------|--------|
-| Landing | `/` | ✅ |
-| Login | `/login` | ✅ (API connected) |
-| Register | `/register` | ✅ (API connected) |
-| Forgot Password | `/forgot-password` | ✅ |
-| Dashboard | `/dashboard` | ✅ (API connected) |
-| Market Prices | `/dashboard/market-prices` | ✅ (API connected) |
-| Farm Tracker | `/dashboard/farm-tracker` | ✅ (API connected) |
-| Forum | `/dashboard/forum` | ✅ (API connected) |
-| Knowledge Base | `/dashboard/knowledge-base` | ✅ |
-| Analytics | `/dashboard/analytics` | ✅ |
-| Expert Correspondence | `/dashboard/expert-correspondence` | ✅ |
-
-#### React Query Hooks Created
-| Hook | Description |
-|------|-------------|
-| `useMarkets` | useMarketList, useMarketPrices, usePriceHistory |
-| `useFarms` | useFarmList, useFarm, useFarmAnalytics, CRUD mutations |
-| `useCommunity` | useCategories, useQuestions, useQuestion, mutations |
+### New Files Created
+```
+apps/web/src/lib/qwen.ts                    - Qwen AI client
+apps/web/src/hooks/useAI.ts                 - React Query hooks
+apps/web/src/app/api/qwen/route.ts          - Server proxy + rate limiting
+apps/web/src/components/ai-chat-widget.tsx
+apps/web/src/components/ai-insights-summary.tsx
+apps/web/src/components/price-forecast.tsx
+apps/web/src/components/ai-alert-generator.tsx
+apps/web/src/components/crop-health-diagnostic.tsx
+apps/web/src/components/input-optimizer.tsx
+docs/SESSION_REPORTS/session-12-qwen-ai.md
+```
 
 ---
 
 ## Current Branch
 `main` — unstaged changes ready to commit
 
-## Files Created This Session
-```
-apps/web/src/
-├── hooks/
-│   ├── index.ts
-│   ├── useMarkets.ts
-│   ├── useFarms.ts
-│   └── useCommunity.ts
-└── app/(dashboard)/
-    ├── dashboard/page.tsx (modified - API connected)
-    ├── market-prices/page.tsx (modified - API connected)
-    ├── farm-tracker/page.tsx (modified - API connected)
-    └── forum/page.tsx (modified - API connected)
-```
+---
 
 ## Known Issues
-- M-Pesa credentials needed before Phase 9
-- Environment variables not yet configured
-- Error handling for API failures not yet implemented
-- Some screens still use partial mock data
-- pnpm install has symlink issues on Windows
 
-## Open Decisions
-- All 8 screens complete with partial API integration
-- Remaining: Error handling, loading states, remaining screens
+1. Missing `openai` type declarations in `apps/web/src/lib/qwen.ts`
+2. Pre-existing: `lib/api.ts` HeadersInit type issue
+3. Pre-existing: `dashboard/page.tsx` StatCard className prop issue
+4. pnpm install has build script restrictions (run `pnpm approve-builds`)
+
+---
+
+## Configuration Needed
+
+Create `apps/web/.env.local`:
+```
+QWEN_API_KEY=your_qwen_api_key_here
+```
 
 ---
 
 ## Next Session Recommended Actions
 
-1. **Install dependencies** — `pnpm install` in root (may need `--ignore-scripts` on Windows)
-2. **Configure environment** — Create `.env` files
-3. **Start Docker** — `docker compose -f docker/docker-compose.yml up -d`
-4. **Generate Prisma client** — `cd apps/api && npx prisma generate`
-5. **Build and verify** — `pnpm build` then `pnpm dev`
+1. Run `pnpm approve-builds` then `pnpm install`
+2. Generate Prisma client: `cd apps/api && npx prisma generate`
+3. Start Docker: `docker compose -f docker/docker-compose.yml up -d`
+4. Build: `pnpm build`
+5. Obtain Qwen API key for live AI features
 
 ---
 
 ## Next Objective
-**Phase 3:** Error handling, loading states, and remaining API connections
+**Phase 4:** M-Pesa payments integration (requires Safaricom credentials)

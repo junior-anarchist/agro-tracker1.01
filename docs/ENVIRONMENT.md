@@ -104,10 +104,16 @@ R2_BUCKET=
 
 ---
 
-## AI Services (Future)
+## AI Services
 
-QWEN_API_KEY=
+### Qwen AI (Alibaba Cloud) - Market Analytics & Predictions
+Get API key at: https://platform.qianwenai.com
 
+QWEN_API_KEY=sk-                    # Token plan key (sk-sp-xxxxx) or Pay-as-you-go (sk-ws-xxxxx)
+QWEN_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1  # OpenAI-compatible endpoint
+QWEN_MODEL=qwen3.7-plus            # Model: qwen3.7-plus (recommended), qwen3.7-flash, or qwen3.8-max
+
+### OpenAI (Fallback/Comparison)
 OPENAI_API_KEY=
 
 ---

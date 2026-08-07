@@ -5,6 +5,8 @@ import { PlotItem } from '@/components/plot-item';
 import { WeatherWidget } from '@/components/weather-widget';
 import { TaskList } from '@/components/task-list';
 import { YieldPrediction } from '@/components/yield-prediction';
+import { CropHealthDiagnostic } from '@/components/crop-health-diagnostic';
+import { InputOptimizer } from '@/components/input-optimizer';
 import { useFarms } from '@/hooks/useFarms';
 
 const sampleTasks = [
@@ -134,9 +136,19 @@ export default function FarmTrackerPage() {
 
       {/* AI Yield Prediction */}
       <YieldPrediction
-        growthPercent={analyticsData ? 14.5 : 0}
-        description="Our neural network has analyzed soil nutrition levels and local climate patterns. Based on current trends, your projected yield is increasing."
+        crop={plots[0]?.crop}
+        farmData={{ size: firstFarm?.size || 10 }}
       />
+
+      {/* AI Farm Optimization */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-bento-gap">
+        <CropHealthDiagnostic crop={plots[0]?.crop} />
+        <InputOptimizer
+          crop={plots[0]?.crop}
+          farmSize={firstFarm?.size}
+          soilType={firstFarm?.soilType}
+        />
+      </div>
 
       {/* Floating Action Button */}
       <button className="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-transform z-50 group">

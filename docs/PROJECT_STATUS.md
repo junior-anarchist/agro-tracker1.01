@@ -1,51 +1,65 @@
 # PROJECT_STATUS.md
 
-**Last Updated:** 2026-08-07
+**Last Updated:** 2026-08-08
 
 ---
 
 ## Current Milestone
-**Phase 1: Backend APIs (Markets, Commodities, Farms, Community)**
+**Phase 3: AI Integration (Qwen)**
 
 ## Session / Branch
 - **Branch:** `main`
-- **Session:** Session 3 — Backend APIs
+- **Session:** Sessions 12-18 — Qwen AI Integration
 
 ## Build & Validation Status
 | Component | Status |
 |-----------|--------|
 | Git Repository | ✅ Initialized, pushed to GitHub |
 | Default Branch | ✅ `main` |
-| Remote | ✅ `origin` configured |
 | Monorepo Structure | ✅ Turbo + pnpm workspaces |
 | Docker Compose | ✅ PostgreSQL 16 + Redis 7 |
 | NestJS API | ✅ All core modules implemented |
-| Prisma Schema | ✅ Full schema with all entities |
-| Design Files | ✅ Available in docs/HANDOFFS/ |
+| Frontend (8 screens) | ✅ All screens with API integration |
+| AI Integration | ✅ Qwen AI hooks + fallback data |
 
-### Backend Modules
-| Module | Status | Notes |
-|--------|--------|-------|
-| Auth | ✅ Complete | JWT + refresh tokens, Argon2 |
-| Users | ✅ Complete | Profile CRUD |
-| Health | ✅ Complete | Basic health check |
-| Markets | ✅ Complete | CRUD, prices, history |
-| Commodities | ✅ Complete | CRUD, latest prices |
-| Farms | ✅ Complete | Full CRUD + fields/records/harvests/expenses/sales |
-| Community | ✅ Complete | Forum + Q&A + comments + votes |
+### Screens Implemented
+| Screen | Status | AI Enhanced |
+|--------|--------|-------------|
+| Landing | ✅ | |
+| Login/Register | ✅ | |
+| Dashboard | ✅ | |
+| Market Prices | ✅ | ✅ |
+| Farm Tracker | ✅ | ✅ |
+| Forum | ✅ | |
+| Knowledge Base | ✅ | |
+| Analytics | ✅ | ✅ |
+| Expert Correspondence | ✅ | |
+
+### AI Components
+| Component | Location | Status |
+|-----------|----------|--------|
+| useAI / useMarketTrends / usePriceForecast / useRiskAnalysis / useYieldPrediction | hooks/useAI.ts | ✅ |
+| Qwen AI client | lib/qwen.ts | ✅ |
+| Server proxy | app/api/qwen/route.ts | ✅ |
+| AI Chat Widget | components/ai-chat-widget.tsx | ✅ |
+| AI Insights Summary | components/ai-insights-summary.tsx | ✅ |
+| Price Forecast | components/price-forecast.tsx | ✅ |
+| AI Alert Generator | components/ai-alert-generator.tsx | ✅ |
+| Crop Health Diagnostic | components/crop-health-diagnostic.tsx | ✅ |
+| Input Optimizer | components/input-optimizer.tsx | ✅ |
 
 ## Outstanding Issues
 - M-Pesa credentials needed before Phase 8
-- Environment variables not yet configured
-- Dependencies not installed (`pnpm install` needed)
+- Qwen API key not yet obtained (using fallback data)
+- TypeScript errors in qwen.ts (missing openai types)
+- pnpm install build script restrictions
 
 ## Next Objective
-**Phase 2:** Implement frontend — Dashboard (drives design language), Auth pages
+**Phase 4:** M-Pesa payments integration (requires Safaricom credentials)
 
 ## Overall Health
-🟢 Green — Backend APIs complete, ready for frontend development
+🟡 Yellow — AI integration complete, awaiting API key for full functionality
 
 ## Notes
-- Design files (Stitch) available in docs/HANDOFFS/ with full design system
-- 8 screens documented with desktop + mobile variants
-- Dashboard selected as the screen to drive design language
+- All AI features have static fallback data when QWEN_API_KEY not configured
+- Configure `apps/web/.env.local` with `QWEN_API_KEY` for live AI

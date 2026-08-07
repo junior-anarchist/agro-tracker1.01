@@ -4,6 +4,8 @@ import { PriceTrendsChart } from '@/components/analytics/price-trends-chart';
 import { AIProjections } from '@/components/analytics/ai-projections';
 import { RegionalHeatmap } from '@/components/analytics/regional-heatmap';
 import { YieldTable } from '@/components/analytics/yield-table';
+import { AIInsightsSummary } from '@/components/ai-insights-summary';
+import { AIChatWidget } from '@/components/ai-chat-widget';
 
 export default function AnalyticsPage() {
   return (
@@ -19,6 +21,8 @@ export default function AnalyticsPage() {
         </div>
       </section>
 
+      <AIInsightsSummary region="Kenya" />
+
       <MarketMetrics />
 
       <div className="grid grid-cols-12 gap-bento-gap">
@@ -27,7 +31,7 @@ export default function AnalyticsPage() {
         </BentoCard>
 
         <BentoCard className="lg:col-span-4 bg-forest-deep text-white">
-          <AIProjections />
+          <AIProjections region="Kenya" commodities={['Maize', 'Coffee', 'Tea']} />
         </BentoCard>
 
         <BentoCard className="lg:col-span-5 h-[450px]">
@@ -38,6 +42,8 @@ export default function AnalyticsPage() {
           <YieldTable />
         </BentoCard>
       </div>
+
+      <AIChatWidget region="Kenya" />
     </div>
   );
 }

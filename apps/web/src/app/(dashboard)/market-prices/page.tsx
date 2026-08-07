@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import { TrendChart } from '@/components/trend-chart';
 import { ExpertInsight } from '@/components/expert-insight';
-import { ForecastGauge } from '@/components/forecast-gauge';
+import { PriceForecast } from '@/components/price-forecast';
 import { MarketTable } from '@/components/market-table';
+import { AIAlertGenerator } from '@/components/ai-alert-generator';
 import { useMarkets } from '@/hooks/useMarkets';
 
 const commodities = ['White Maize', 'Arabica Coffee', 'KTDA Tea', 'Grains', 'Fertilizers'];
@@ -98,23 +99,13 @@ export default function MarketPricesPage() {
         </div>
 
         {/* AI Expert Insights */}
-        <div className="md:col-span-4 bento-card p-6">
-          <ExpertInsight
-            expert={{
-              name: 'Dr. Kibaki',
-              title: 'AgroAI Chief Economist',
-            }}
-            quote="The delayed short rains in the Rift Valley are squeezing local supplies. Expect a 12% price hike in White Maize by mid-November as milling demand peaks."
-          />
+        <div className="md:col-span-4 bento-card p-0 overflow-hidden">
+          <ExpertInsight commodity={selectedCommodity} region="Kenya" />
         </div>
 
         {/* Forecast Confidence */}
-        <div className="md:col-span-4 bento-card p-6">
-          <ForecastGauge
-            accuracy={94.2}
-            label="Forecast Confidence"
-            subtitle="Real-time satellite & sensor fusion data"
-          />
+        <div className="md:col-span-4 bento-card p-0 overflow-hidden">
+          <PriceForecast commodity={selectedCommodity} region="Kenya" />
         </div>
 
         {/* Market Table */}
@@ -141,6 +132,11 @@ export default function MarketPricesPage() {
               })) || []
             }
           />
+        </div>
+
+        {/* AI Alerts */}
+        <div className="md:col-span-12">
+          <AIAlertGenerator commodity={selectedCommodity} region="Kenya" />
         </div>
       </div>
     </div>
